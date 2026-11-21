@@ -17,16 +17,20 @@ export function Dock({
   direction = 'middle',
   iconSize = 45,
   iconMagnification = 70,
-  iconDistance = 120 
+  iconDistance = 120,
+  activeLabel
 }: { 
   children: React.ReactNode
+  activeLabel?: string | null
   className?: string
   direction?: string
   iconSize?: number
   iconMagnification?: number
   iconDistance?: number
 }) {
-  const [activeIcon, setActiveIcon] = useState<string | null>(null)
+  const [clickedIcon, setActiveIcon] = useState<string | null>(null)
+  // a controlled value (scrollspy) wins over the last clicked icon
+  const activeIcon = activeLabel !== undefined ? activeLabel : clickedIcon
 
   return (
     <div 

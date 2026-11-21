@@ -11,8 +11,8 @@ export const Footer = () => {
     const socialLinks = [
         { icon: FiFacebook, link: '#', label: 'Facebook' },
         { icon: FiLinkedin, link: '#', label: 'LinkedIn' },
-        { icon: FiGithub, link: '#', label: 'GitHub' },
-        { icon: FiMail, link: '#', label: 'Email' }
+        { icon: FiGithub, link: 'https://github.com/rakibhosain2302', label: 'GitHub' },
+        { icon: FiMail, link: 'mailto:rakibhosain.webdev@gmail.com', label: 'Email' }
     ];
 
     return (
@@ -36,7 +36,7 @@ export const Footer = () => {
                 </p>
 
                 <div className="mt-2 footer-actions">
-                    <button className="me-3 fw-bold footer-action-btn">
+                    <a href="#contact" className="me-3 fw-bold footer-action-btn d-inline-block">
                         <GlareHover
                             width="150px"
                             height="100%"
@@ -48,8 +48,8 @@ export const Footer = () => {
                         >
                             Hire Me
                         </GlareHover>
-                    </button>
-                    <button className="me-3 fw-bold footer-action-btn">
+                    </a>
+                    <a href="#contact" className="me-3 fw-bold footer-action-btn d-inline-block">
                         <GlareHover
                             width="150px"
                             height="100%"
@@ -62,7 +62,7 @@ export const Footer = () => {
                         >
                             Contact Now
                         </GlareHover>
-                    </button>
+                    </a>
                     <div className="social-links">
                         {socialLinks.map((social, index) => {
                             const Icon = social.icon;

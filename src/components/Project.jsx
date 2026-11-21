@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import { Row, Nav } from "react-bootstrap";
 import AuroraText from "./GradientText/AuroraText";
@@ -44,16 +45,22 @@ const ProjectCard = ({ project }) => (
     <div className="mb-5 project-card">
         <div className="custom-card">
             <div className="image-card" data-desc={project.desc}>
-                <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="project-img"
-                />
+                {project.image ? (
+                    <Image
+                        src={project.image}
+                        alt={project.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="project-img"
+                    />
+                ) : (
+                    <div className="project-img project-img-placeholder">
+                        <span>{project.title}</span>
+                    </div>
+                )}
             </div>
 
-            <div className="fw-bold text-start mt-3"><a href={project.liveLink} className="project-name">{project.title}</a></div>
+            <div className="fw-bold text-start mt-3"><a href={project.liveLink || undefined} target="_blank" rel="noreferrer" className="project-name">{project.title}</a></div>
             <div className="d-flex align-items-center mt-2 tech-Section">
                 <div className="tech-icon">
                     <HiOutlineDesktopComputer className="me-1 icons" />
@@ -69,20 +76,30 @@ const ProjectCard = ({ project }) => (
             </div>
 
 
-            <div className="link-section mt-3 d-flex gap-2">
-                <div className="flex-fill">
-                    <a className="link-button" href={project.gitlink}>
-                        <FaGithub className="me-2" size={25} loading="lazy" />
-                        Github
-                    </a>
+            {project.gitlink || project.liveLink ? (
+                <div className="link-section mt-3 d-flex gap-2">
+                    {project.gitlink && (
+                        <div className="flex-fill">
+                            <a className="link-button" href={project.gitlink} target="_blank" rel="noreferrer">
+                                <FaGithub className="me-2" size={25} loading="lazy" />
+                                Github
+                            </a>
+                        </div>
+                    )}
+                    {project.liveLink && (
+                        <div className="flex-fill">
+                            <a className="link-button" href={project.liveLink} target="_blank" rel="noreferrer">
+                                <FaExternalLinkAlt className="me-2" size={18} loading="lazy" />
+                                Live
+                            </a>
+                        </div>
+                    )}
                 </div>
-                <div className="flex-fill">
-                    <a className="link-button" href={project.liveLink}>
-                        <FaExternalLinkAlt className="me-2" size={18} loading="lazy" />
-                        Live
-                    </a>
+            ) : (
+                <div className="link-section mt-3">
+                    <span className="link-button link-button--muted">Coming Soon</span>
                 </div>
-            </div>
+            )}
 
 
         </div>
@@ -112,13 +129,29 @@ const FeaturedProjects = () => {
                 </Nav.Item>
             </Nav>
 
-            <Row>
-                {projectsData[activeTab].map((project, idx) => (
-                    <div className="col-md-12 col-lg-4 col-12 project-pad" key={idx}>
-                        <ProjectCard project={project}  loading="lazy"/>
-                    </div>
-                ))}
-            </Row>
+            <AnimatePresence mode="wait">
+                <motion.div
+                    key={activeTab}
+                    initial={{ opacity: 0, y: 24 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -16 }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                >
+                    <Row>
+                        {projectsData[activeTab].map((project, idx) => (
+                            <motion.div
+                                className="col-md-12 col-lg-4 col-12 project-pad"
+                                key={project.title}
+                                initial={{ opacity: 0, y: 30 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                            >
+                                <ProjectCard project={project} />
+                            </motion.div>
+                        ))}
+                    </Row>
+                </motion.div>
+            </AnimatePresence>
         </div>
     );
 };

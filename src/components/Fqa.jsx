@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { FaQuestionCircle, FaPlus, FaMinus } from "react-icons/fa";
 import AuroraText from "./GradientText/AuroraText";
 import "../styles/Fqa.css";
@@ -96,13 +97,23 @@ function FAQ() {
                                     </span>
                                 </button>
                             </h2>
-                            <div
-                                id={`collapse${index}`}
-                                className={`accordion-collapse collapse ${expandedIndex === index ? 'show' : ''}`}
-                                aria-labelledby={`heading${index}`}
-                            >
-                                <div className="accordion-body custom-body m-fqa-text p-text">{item.answer}</div>
-                            </div>
+                            <AnimatePresence initial={false}>
+                                {expandedIndex === index && (
+                                    <motion.div
+                                        key="content"
+                                        id={`collapse${index}`}
+                                        className="accordion-collapse"
+                                        aria-labelledby={`heading${index}`}
+                                        initial={{ height: 0, opacity: 0 }}
+                                        animate={{ height: "auto", opacity: 1 }}
+                                        exit={{ height: 0, opacity: 0 }}
+                                        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                                        style={{ overflow: "hidden" }}
+                                    >
+                                        <div className="accordion-body custom-body m-fqa-text p-text">{item.answer}</div>
+                                    </motion.div>
+                                )}
+                            </AnimatePresence>
                         </div>
                     ))}
                 </div>

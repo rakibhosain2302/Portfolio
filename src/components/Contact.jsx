@@ -9,6 +9,16 @@ import AuroraText from "./GradientText/AuroraText";
 import "../styles/Contact.css";
 
 const Contact = () => {
+  // No backend yet: open the visitor's mail app with the message pre-filled
+  // instead of reloading the page.
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const subject = data.get("subject") || "Portfolio enquiry";
+    const body = `${data.get("message") || ""}\n\n— ${data.get("name") || ""} (${data.get("email") || ""})`;
+    window.location.href = `mailto:rakibhosain.webdev@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
   return (
     <section className="contact-section text-center">
       <div className="container">
@@ -65,18 +75,18 @@ const Contact = () => {
             </div>
           </div>
           <div className="col-md-12 col-lg-6 col-12 contact-form-col">
-            <Form className="contact-form">
+            <Form className="contact-form" onSubmit={handleSubmit}>
               <Form.Group className="mb-3">
-                <Form.Control type="text" placeholder="Your Name" />
+                <Form.Control type="text" name="name" placeholder="Your Name" required />
               </Form.Group>
               <Form.Group className="mb-3">
-                <Form.Control type="email" placeholder="Your Email" />
+                <Form.Control type="email" name="email" placeholder="Your Email" required />
               </Form.Group>
               <Form.Group className="mb-3">
-                <Form.Control type="text" placeholder="Subject" />
+                <Form.Control type="text" name="subject" placeholder="Subject" />
               </Form.Group>
               <Form.Group className="mb-3">
-                <Form.Control as="textarea" rows={4} placeholder="Message" />
+                <Form.Control as="textarea" name="message" rows={4} placeholder="Message" required />
               </Form.Group>
               <button className="send-btn contact-submit-btn mb-2" type="submit">
                 <GlareHover

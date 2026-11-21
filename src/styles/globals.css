@@ -150,6 +150,9 @@
 
 html {
   scroll-behavior: smooth;
+  /* keep anchored sections clear of the fixed dock */
+  scroll-padding-top: 90px;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -164,8 +167,113 @@ body {
     var(--bg-primary) 0%,
     var(--bg-secondary) 100%
   );
+  background-attachment: fixed;
   color: var(--text-primary);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(99, 102, 241, 0.45);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Lenis takes over smoothing; native smooth-scroll would fight it */
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* Soft light that trails the cursor (desktop only) */
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 520px;
+  height: 520px;
+  margin: -260px 0 0 -260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(82, 39, 255, 0.16), transparent 62%);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  will-change: transform;
+}
+
+/* Back to top with reading-progress ring */
+.back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 60;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: rgba(20, 20, 35, 0.75);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(99, 102, 241, 0.35);
+}
+
+.back-to-top-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.back-to-top-ring circle {
+  fill: none;
+  stroke-width: 3;
+}
+
+.ring-track {
+  stroke: rgba(255, 255, 255, 0.1);
+}
+
+.ring-progress {
+  stroke: var(--primary);
+  stroke-linecap: round;
+}
+
+@media (max-width: 575px) {
+  .back-to-top {
+    right: 14px;
+    bottom: 14px;
+    width: 46px;
+    height: 46px;
+  }
+}
+
+.section-fallback {
+  min-height: 40vh;
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 #root {
@@ -287,6 +395,10 @@ button {
   background: var(--bg-primary);
 }
 
+html {
+  scrollbar-color: var(--primary) var(--bg-primary);
+}
+
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, var(--primary) 0%, var(--secondary) 100%);
   border-radius: 5px;
@@ -382,11 +494,82 @@ button {
   background: rgba(255, 255, 255, 0.08);
   border-radius: 20px;
   padding: 18px;
-  transition: all 0.4s ease-in-out;
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+/* Cursor spotlight inside cards (position set by SmartEffects.jsx) */
+@property --spot {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.custom-card {
+  --spot: 0;
+  background-image: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(99, 102, 241, calc(0.18 * var(--spot))),
+    transparent 45%
+  );
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    --spot 0.4s ease;
+}
+
+.custom-card.is-lit {
+  --spot: 1;
 }
 
 .custom-card:hover {
-  border: 1px solid var(--primary);
-  box-shadow: 0 10px 10px rgba(99, 102, 241, 0.4);
-  transform: scale(1.009);
+  border-color: var(--primary);
+  background-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 18px 40px rgba(99, 102, 241, 0.3);
+  transform: translateY(-4px);
+}
+
+/* ---------- Buttons: hover effects stay, but snap instantly (no transition) ----------
+   `html body` prefix gives these rules priority over the
+   per-component stylesheets that load after this file. */
+html body button,
+html body .btn,
+html body .hro-btn,
+html body .expolor-btn,
+html body .btn-icon,
+html body .bTn-text,
+html body .link-button,
+html body .nav-pills .nav-link,
+html body .social-container a,
+html body .social-link,
+html body .custom-button,
+html body .accordion-icon,
+html body .back-to-top,
+html body .dock-icon,
+html body .dock-icon-content,
+html body .hire-me {
+  transition: none !important;
+}
+
+/* Buttons don't lift up on hover (color/shadow/glare effects stay) */
+html body .btn-primary:hover,
+html body .hro-btn:hover,
+html body .link-button:hover,
+html body .social-container a:hover,
+html body .social-link:hover,
+html body .dock-icon:hover {
+  transform: none !important;
+}
+
+html body .hro-btn:hover .btn-icon {
+  transform: scale(1.1);
+}
+
+html body .dock-label-inline {
+  animation: none !important;
 }

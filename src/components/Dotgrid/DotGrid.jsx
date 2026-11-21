@@ -44,6 +44,7 @@ const DotGrid = ({
     const wrapperRef = useRef(null);
     const canvasRef = useRef(null);
     const dotsRef = useRef([]);
+    const dprRef = useRef(1);
     const pointerRef = useRef({
         x: 0,
         y: 0,
@@ -72,14 +73,13 @@ const DotGrid = ({
         if (!wrap || !canvas) return;
 
         const { width, height } = wrap.getBoundingClientRect();
-        const dpr = window.devicePixelRatio || 1;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        dprRef.current = dpr;
 
         canvas.width = width * dpr;
         canvas.height = height * dpr;
         canvas.style.width = `${width}px`;
         canvas.style.height = `${height}px`;
-        const ctx = canvas.getContext('2d');
-        if (ctx) ctx.scale(dpr, dpr);
 
         const cols = Math.floor((width + gap) / (dotSize + gap));
         const rows = Math.floor((height + gap) / (dotSize + gap));
@@ -116,6 +116,8 @@ const DotGrid = ({
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
             if (!ctx) return;
+            const dpr = dprRef.current;
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
             const { x: px, y: py } = pointerRef.current;
@@ -137,11 +139,9 @@ const DotGrid = ({
                     style = `rgb(${r},${g},${b})`;
                 }
 
-                ctx.save();
-                ctx.translate(ox, oy);
+                ctx.setTransform(dpr, 0, 0, dpr, ox * dpr, oy * dpr);
                 ctx.fillStyle = style;
                 ctx.fill(circlePath);
-                ctx.restore();
             }
 
             rafId = requestAnimationFrame(draw);
@@ -244,7 +244,7 @@ const DotGrid = ({
             }
         };
 
-        const throttledMove = throttle(onMove, 50);
+        const throttledMove = throttle(onMove, 16);
         window.addEventListener('mousemove', throttledMove, { passive: true });
         window.addEventListener('click', onClick);
 

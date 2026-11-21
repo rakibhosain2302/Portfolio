@@ -1,6 +1,15 @@
+"use client";
 
-import "bootstrap/dist/css/bootstrap.min.css";
+import { useRef } from "react";
 import Image from "next/image";
+import {
+    motion,
+    useMotionValue,
+    useReducedMotion,
+    useScroll,
+    useSpring,
+    useTransform,
+} from "framer-motion";
 import GradientText from "./GradientText/GradientText.jsx";
 import { Container, Row } from "react-bootstrap";
 import { Typewriter } from "react-simple-typewriter";
@@ -14,19 +23,101 @@ import { FiLinkedin } from "react-icons/fi";
 import GlareHover from "./GlareHover/GlareHover";
 import heroImg from "../assets/hero.webp";
 
+const ease = [0.22, 1, 0.36, 1];
 
+// Parent orchestrates a cascading entrance of every hero line
+const container = {
+    hidden: {},
+    visible: { transition: { staggerChildren: 0.12, delayChildren: 0.15 } },
+};
 
-export default function hero() {
+const item = {
+    hidden: { opacity: 0, y: 24, filter: "blur(8px)" },
+    visible: {
+        opacity: 1,
+        y: 0,
+        filter: "blur(0px)",
+        transition: { duration: 0.8, ease },
+    },
+};
+
+// Each word of the name slides up from behind a mask
+const nameWord = {
+    hidden: { y: "110%" },
+    visible: { y: "0%", transition: { duration: 0.9, ease } },
+};
+
+const stats = [
+    { color: "var(--bs-success)", text: "2+ Years Experience" },
+    { color: "var(--bs-blue)", text: "12+ Projects Completed" },
+    { color: "var(--bs-purple)", text: "Remote Friendly" },
+];
+
+export default function Hero() {
+    const sectionRef = useRef(null);
+    const reduceMotion = useReducedMotion();
+
+    // Subtle parallax while scrolling past the hero
+    const { scrollYProgress } = useScroll({
+        target: sectionRef,
+        offset: ["start start", "end start"],
+    });
+    const imageY = useTransform(scrollYProgress, [0, 1], [0, 90]);
+    const textY = useTransform(scrollYProgress, [0, 1], [0, 40]);
+    const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0.25]);
+
+    // 3D tilt that follows the mouse (motion values → no React re-renders)
+    const tiltX = useMotionValue(0);
+    const tiltY = useMotionValue(0);
+    const springCfg = { stiffness: 150, damping: 18, mass: 0.6 };
+    const rotateX = useSpring(useTransform(tiltY, [-0.5, 0.5], [8, -8]), springCfg);
+    const rotateY = useSpring(useTransform(tiltX, [-0.5, 0.5], [-10, 10]), springCfg);
+    const glareX = useTransform(tiltX, [-0.5, 0.5], ["20%", "80%"]);
+    const glareY = useTransform(tiltY, [-0.5, 0.5], ["20%", "80%"]);
+
+    const handlePointerMove = (e) => {
+        if (reduceMotion || e.pointerType !== "mouse") return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        tiltX.set((e.clientX - rect.left) / rect.width - 0.5);
+        tiltY.set((e.clientY - rect.top) / rect.height - 0.5);
+    };
+
+    const resetTilt = () => {
+        tiltX.set(0);
+        tiltY.set(0);
+    };
+
     return (
-        <section id="home" className="hero">
-            <div className="text-light min-vh-100 d-flex align-items-center" >
+        <section id="home" className="hero" ref={sectionRef}>
+            <div className="text-light min-vh-100 d-flex align-items-center position-relative">
                 <Container>
                     <Row className="align-items-center">
                         {/* Left Side - Text */}
-                        <div className="col-lg-7 col-12 col-md-order-1 hero-top">
-                            <p className="hello">👋 HELLO, I&apos;M</p>
-                            <h1 className="fw-bold name">Rakib Hosain</h1>
-                            <h3 className="text-success d-flex align-items-center hero-type-line">
+                        <motion.div
+                            className="col-lg-7 col-12 col-md-order-1 hero-top"
+                            variants={container}
+                            initial="hidden"
+                            animate="visible"
+                            style={{ y: textY, opacity: fade }}
+                        >
+                            <motion.p className="hello" variants={item}>
+                                <span className="wave">👋</span> HELLO, I&apos;M
+                            </motion.p>
+
+                            <h1 className="fw-bold name" aria-label="Rakib Hosain">
+                                {["Rakib", "Hosain"].map((word) => (
+                                    <span className="name-mask" key={word} aria-hidden="true">
+                                        <motion.span className="name-word" variants={nameWord}>
+                                            {word}
+                                        </motion.span>
+                                    </span>
+                                ))}
+                            </h1>
+
+                            <motion.h3
+                                className="text-success d-flex align-items-center hero-type-line"
+                                variants={item}
+                            >
                                 <span className="A">A</span>
                                 <GradientText
                                     colors={['#5227FF', '#FF9FFC', '#B497DF', '#4079ff', '#4079ff']}
@@ -54,43 +145,31 @@ export default function hero() {
                                         typeSpeed={70}
                                         deleteSpeed={50}
                                         delaySpeed={1500}
-                                        loading="lazy"
                                     />
                                 </GradientText>
-                            </h3>
+                            </motion.h3>
 
-                            <p className="mt-3 hr-subtitle p-text">
+                            <motion.p className="mt-3 hr-subtitle p-text" variants={item}>
                                 Full Stack Developer specializing in React.js and Laravel, focused on building fast, secure, and scalable web solutions.
-                            </p>
+                            </motion.p>
 
                             {/* Experience Badges */}
-                            <div className="d-flex gap-4 mt-3 align-items-center flex-wrap experience">
-                                <div className="d-flex align-items-center gap-2">
-                                    <span className="rotate-icon icon-box">
-                                        <TbCircleDotted color="var(--bs-success)" size={20} loading="lazy" />
-                                    </span>
-                                    <p className="mb-0">2+ Years Experience</p>
-                                </div>
-
-                                <div className="d-flex align-items-center gap-2">
-                                    <span className="rotate-icon icon-box">
-                                        <TbCircleDotted color="var(--bs-blue)" size={20} loading="lazy" />
-                                    </span>
-                                    <p className="mb-0">12+ Projects Completed</p>
-                                </div>
-
-                                <div className="d-flex align-items-center gap-2">
-                                    <span className="rotate-icon icon-box">
-                                        <TbCircleDotted color="var(--bs-purple)" size={20} loading="lazy" />
-                                    </span>
-                                    <p className="mb-0">Remote Friendly</p>
-                                </div>
-                            </div>
-
-
+                            <motion.div
+                                className="d-flex gap-4 mt-3 align-items-center flex-wrap experience"
+                                variants={item}
+                            >
+                                {stats.map((stat) => (
+                                    <div className="d-flex align-items-center gap-2 stat-pill" key={stat.text}>
+                                        <span className="rotate-icon icon-box">
+                                            <TbCircleDotted color={stat.color} size={20} />
+                                        </span>
+                                        <p className="mb-0">{stat.text}</p>
+                                    </div>
+                                ))}
+                            </motion.div>
 
                             {/* Buttons */}
-                            <div className="mt-4 d-flex gap-3 hero-actions">
+                            <motion.div className="mt-4 d-flex gap-3 hero-actions" variants={item}>
                                 <button className="hro-btn hero-action-btn">
                                     <GlareHover
                                         width="220px"
@@ -101,12 +180,11 @@ export default function hero() {
                                         glareColor="#ffffff"
                                         className="p-2 d-block expolor-btn text-white"
                                     >
-
-                                        <MdOutlineCloudDownload size={20} className="me-2" loading="lazy" />
+                                        <MdOutlineCloudDownload size={20} className="me-2 btn-icon" />
                                         Download Resume
                                     </GlareHover>
                                 </button>
-                                <button className="hro-btn hero-action-btn">
+                                <a href="#project" className="hro-btn hero-action-btn d-inline-block">
                                     <GlareHover
                                         width="220px"
                                         height="100%"
@@ -116,11 +194,11 @@ export default function hero() {
                                         glareColor="#ffffff"
                                         className="p-2 d-block expolor-btn text-white"
                                     >
-                                        <MdOutlineVisibility size={20} className="me-2" loading="lazy" />
+                                        <MdOutlineVisibility size={20} className="me-2 btn-icon" />
                                         Explore My Work
                                     </GlareHover>
-                                </button>
-                                <button className="hro-btn hero-action-btn">
+                                </a>
+                                <a href="#contact" className="hro-btn hero-action-btn d-inline-block">
                                     <GlareHover
                                         width="220px"
                                         height="100%"
@@ -130,35 +208,86 @@ export default function hero() {
                                         glareColor="#ffffff"
                                         className="p-2 d-block expolor-btn text-white"
                                     >
-                                        <MdOutlineChat size={20} className="me-2" loading="lazy" />
+                                        <MdOutlineChat size={20} className="me-2 btn-icon" />
                                         Let&apos;s Talk
                                     </GlareHover>
-                                </button>
-                            </div>
-
+                                </a>
+                            </motion.div>
 
                             {/* Social Links */}
-                            <div className="social-container mt-4 hero-socials">
-                                <a href="#"><FaGithub className="github" loading="lazy" /> <strong className="md-mt-2">github</strong></a>
-                                <a href="#"><FiLinkedin className="linkedin"  loading="lazy" /> <strong className="md-mt-2">linkedIn</strong></a>
-                            </div>
-                        </div>
+                            <motion.div className="social-container mt-4 hero-socials" variants={item}>
+                                <a href="https://github.com/rakibhosain2302" target="_blank" rel="noreferrer"><FaGithub className="github" /> <strong className="md-mt-2">github</strong></a>
+                                <a href="#"><FiLinkedin className="linkedin" /> <strong className="md-mt-2">linkedIn</strong></a>
+                            </motion.div>
+                        </motion.div>
 
                         {/* Right Side - Image */}
                         <div className="col-lg-5 col-12 text-center right-col col-md-order-2">
-                            <Image
-                                src={heroImg}
-                                alt="Rakib Hosain"
-                                className="hero-imageV2"
-                                priority
-                            />
-                            <div className="mt-3">
-                                <span className="badge-work">Available for Work</span>
-                                <p className="mt-2 location"><span className="l-icon"><MdShareLocation className="location-icon"  loading="lazy" /></span> <strong className="md-mt-1">Dhaka, Bangladesh</strong></p>
-                            </div>
+                            <motion.div
+                                className="hero-visual-wrap"
+                                style={{ y: imageY }}
+                                initial={{ opacity: 0, scale: 0.9, filter: "blur(12px)" }}
+                                animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+                                transition={{ duration: 1.1, ease, delay: 0.35 }}
+                            >
+                                <div className="hero-glow" aria-hidden="true" />
+
+                                <motion.div
+                                    className="hero-visual"
+                                    style={{ rotateX, rotateY }}
+                                    onPointerMove={handlePointerMove}
+                                    onPointerLeave={resetTilt}
+                                >
+                                    <Image
+                                        src={heroImg}
+                                        alt="Rakib Hosain"
+                                        className="hero-imageV2"
+                                        priority
+                                        placeholder="blur"
+                                    />
+                                    <motion.span
+                                        className="hero-shine"
+                                        aria-hidden="true"
+                                        style={{ "--shine-x": glareX, "--shine-y": glareY }}
+                                    />
+
+                                    <motion.span
+                                        className="badge-work"
+                                        initial={{ opacity: 0, y: -12, scale: 0.8 }}
+                                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                                        transition={{ duration: 0.6, ease, delay: 1.1 }}
+                                    >
+                                        <span className="live-dot" aria-hidden="true" />
+                                        Available for Work
+                                    </motion.span>
+
+                                    <motion.p
+                                        className="mt-2 location"
+                                        initial={{ opacity: 0, x: -16 }}
+                                        animate={{ opacity: 1, x: 0 }}
+                                        transition={{ duration: 0.6, ease, delay: 1.25 }}
+                                    >
+                                        <span className="l-icon"><MdShareLocation className="location-icon" /></span>
+                                        <strong className="md-mt-1">Dhaka, Bangladesh</strong>
+                                    </motion.p>
+                                </motion.div>
+                            </motion.div>
                         </div>
                     </Row>
                 </Container>
+
+                {/* Scroll cue */}
+                <motion.a
+                    href="#about"
+                    className="scroll-cue d-none d-lg-flex"
+                    aria-label="Scroll to About section"
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8, ease, delay: 1.6 }}
+                >
+                    <span className="scroll-cue-mouse"><span className="scroll-cue-wheel" /></span>
+                    <span className="scroll-cue-text">Scroll</span>
+                </motion.a>
             </div>
         </section>
     );

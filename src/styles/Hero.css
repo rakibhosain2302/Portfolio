@@ -48,15 +48,14 @@
   transition: all 0.3s ease;
 }
 
+/* uses `translate` so it composes with the JS entrance transform */
 @keyframes floatBadge {
-  0% {
-    transform: translateY(0);
+  0%,
+  100% {
+    translate: 0 0;
   }
   50% {
-    transform: translateY(-10px);
-  }
-  100% {
-    transform: translateY(0);
+    translate: 0 -10px;
   }
 }
 
@@ -124,7 +123,9 @@
   font-weight: 600 !important;
   color: #fff;
   box-shadow: 0 10px 30px rgba(6, 13, 31, 0.5) !important;
-  transition: all 0.4s ease;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease;
 }
 
 .hero-actions {
@@ -136,8 +137,19 @@
 }
 
 .hro-btn:hover {
-  box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3) !important;
-  transform: scale(1.02) !important;
+  box-shadow: 0 14px 34px rgba(99, 102, 241, 0.35) !important;
+  transform: translateY(-3px) !important;
+}
+
+.hero-imageV2 {
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.6s ease;
+}
+
+.hero-imageV2:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 80px rgba(99, 102, 241, 0.35);
 }
 
 .social-container {
@@ -156,7 +168,10 @@
   border-radius: 14px;
   padding: 8px 12px;
   color: var(--text-primary);
-  transition: all 0.3s ease;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
   background: rgba(99, 102, 241, 0.1);
   box-shadow: 0 10px 30px rgba(6, 13, 31, 0.5);
   text-transform: capitalize;
@@ -165,6 +180,7 @@
 }
 
 .social-container a:hover {
+  border-color: rgba(99, 102, 241, 0.6);
   box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
   transform: translateY(-2px);
 }
@@ -190,3 +206,215 @@
   .location .md-mt-1{
     margin-top: 2px;
   }
+
+
+/* ---------- Hero polish ---------- */
+
+.hero .hello {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  backdrop-filter: blur(6px);
+}
+
+.wave {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: wave 2.4s ease-in-out 1.2s infinite;
+}
+
+@keyframes wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10%, 30% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+}
+
+.hero .name {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.28em;
+  line-height: 1.1;
+}
+
+.name-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.name-word {
+  display: inline-block;
+  background: linear-gradient(180deg, #ffffff 30%, #b9b4ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  will-change: transform;
+}
+
+.stat-pill {
+  padding: 6px 12px 6px 8px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.stat-pill:hover {
+  background: rgba(99, 102, 241, 0.12);
+  border-color: rgba(99, 102, 241, 0.4);
+}
+
+.btn-icon {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hro-btn:hover .btn-icon {
+  transform: translateY(-2px) scale(1.1);
+}
+
+.hro-btn:active {
+  transform: translateY(0) scale(0.98) !important;
+}
+
+/* Image: glow + 3D tilt + moving shine */
+.hero-visual-wrap {
+  position: relative;
+  perspective: 1000px;
+  will-change: transform;
+}
+
+.hero-glow {
+  position: absolute;
+  inset: 8% 6%;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #5227ff, #ff9ffc, #4079ff, #5227ff);
+  filter: blur(60px);
+  opacity: 0.45;
+  z-index: 0;
+  animation: glowSpin 14s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes glowSpin {
+  to { transform: rotate(360deg); }
+}
+
+.hero-visual {
+  position: relative;
+  z-index: 1;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.hero-visual .hero-imageV2 {
+  display: block;
+}
+
+.hero-shine {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--shine-x, 50%) var(--shine-y, 50%),
+    rgba(255, 255, 255, 0.18),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  mix-blend-mode: overlay;
+}
+
+.hero-visual:hover .hero-shine {
+  opacity: 1;
+}
+
+/* the tilt replaces the old lift-on-hover */
+.hero-visual .hero-imageV2:hover {
+  transform: none;
+}
+
+.badge-work {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+  box-shadow: 0 10px 30px rgba(16, 185, 129, 0.25);
+}
+
+.live-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #fff;
+  animation: livePing 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes livePing {
+  75%, 100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.hero-visual .location {
+  z-index: 2;
+  margin: 0;
+}
+
+/* Scroll cue */
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  translate: -50% 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.scroll-cue:hover {
+  color: #fff;
+}
+
+.scroll-cue-mouse {
+  width: 24px;
+  height: 38px;
+  border: 2px solid rgba(99, 102, 241, 0.7);
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+.scroll-cue-wheel {
+  width: 4px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--primary);
+  animation: scrollWheel 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes scrollWheel {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(12px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}

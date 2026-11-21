@@ -5,6 +5,11 @@ import { Suspense } from "react";
 import DotGrid from "../components/Dotgrid/DotGrid.jsx";
 import Navbar from "../components/Navbar.jsx";
 import ScrollProgressBar from "../components/ScrollProgressBar.jsx";
+import Reveal from "../components/Reveal.jsx";
+import SmoothScroll from "../components/SmoothScroll.jsx";
+import SmartEffects from "../components/SmartEffects.jsx";
+import BackToTop from "../components/BackToTop.jsx";
+import { MotionConfig } from "framer-motion";
 import "../styles/globals.css";
 import "../styles/DotGrid.css";
 import "../styles/Hero.css";
@@ -35,21 +40,11 @@ const Footer = dynamic(() =>
   import("../components/footer.jsx").then((mod) => mod.Footer)
 );
 
-const LoadingFallback = () => (
-  <div
-    style={{
-      padding: "40px 20px",
-      textAlign: "center",
-      color: "#888",
-      fontSize: "14px",
-    }}
-  >
-    Loading...
-  </div>
-);
+const LoadingFallback = () => <div className="section-fallback" aria-hidden="true" />;
 
 export default function Home() {
   return (
+    <MotionConfig reducedMotion="user">
     <div
       className="app position-relative"
       style={{ width: "100%", minHeight: "100vh" }}
@@ -70,52 +65,77 @@ export default function Home() {
 
       <div className="overlay-layer"></div>
 
+      <SmoothScroll />
+      <SmartEffects />
+
       {/* Foreground Content */}
       <div className="position-relative content-layer container">
         <Navbar />
 
+        {/* Hero runs its own entrance animation */}
         <Suspense fallback={<LoadingFallback />}>
           <Hero />
         </Suspense>
 
-        <Suspense fallback={<LoadingFallback />}>
-          <About />
-        </Suspense>
+        {/* About runs its own staggered entrance */}
+        <div id="about">
+          <Suspense fallback={<LoadingFallback />}>
+            <About />
+          </Suspense>
+        </div>
 
-        <Suspense fallback={<LoadingFallback />}>
-          <MySkill />
-        </Suspense>
+        <Reveal id="skills">
+          <Suspense fallback={<LoadingFallback />}>
+            <MySkill />
+          </Suspense>
+        </Reveal>
 
-        <Suspense fallback={<LoadingFallback />}>
-          <Milestones />
-        </Suspense>
+        <Reveal id="milestones">
+          <Suspense fallback={<LoadingFallback />}>
+            <Milestones />
+          </Suspense>
+        </Reveal>
 
-        <Suspense fallback={<LoadingFallback />}>
-          <Project />
-        </Suspense>
+        <Reveal id="project">
+          <Suspense fallback={<LoadingFallback />}>
+            <Project />
+          </Suspense>
+        </Reveal>
 
-        <Suspense fallback={<LoadingFallback />}>
-          <Services />
-        </Suspense>
+        <Reveal>
+          <Suspense fallback={<LoadingFallback />}>
+            <Services />
+          </Suspense>
+        </Reveal>
 
-        <Suspense fallback={<LoadingFallback />}>
-          <Plan />
-        </Suspense>
+        <Reveal id="workflow">
+          <Suspense fallback={<LoadingFallback />}>
+            <Plan />
+          </Suspense>
+        </Reveal>
 
-        <Suspense fallback={<LoadingFallback />}>
-          <FAQ />
-        </Suspense>
+        <Reveal id="faq">
+          <Suspense fallback={<LoadingFallback />}>
+            <FAQ />
+          </Suspense>
+        </Reveal>
 
-        <Suspense fallback={<LoadingFallback />}>
-          <Contact />
-        </Suspense>
+        <Reveal id="contact">
+          <Suspense fallback={<LoadingFallback />}>
+            <Contact />
+          </Suspense>
+        </Reveal>
 
-        <Suspense fallback={<LoadingFallback />}>
-          <Footer />
-        </Suspense>
+        <Reveal>
+          <Suspense fallback={<LoadingFallback />}>
+            <Footer />
+          </Suspense>
+        </Reveal>
 
         <ScrollProgressBar />
+        <BackToTop />
       </div>
     </div>
+    </MotionConfig>
   );
 }

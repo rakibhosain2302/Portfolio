@@ -2,7 +2,9 @@
   position: fixed;
   bottom: 0;
   left: 0;
+  right: 0;
   height: 3px;
+  will-change: transform;
   background: linear-gradient(90deg, #5227FF, #FF9FFC, #B497CF, #4079ff);
   z-index: 999;
   transform-origin: left;

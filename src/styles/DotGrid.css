@@ -23,10 +23,13 @@
 }
 
 .dotgrid-bg {
-  position: absolute;
+  /* Pinned to the viewport: a screen-sized canvas instead of a page-sized one */
+  position: fixed;
   inset: 0;
-  z-index: -1;
-  height: 100%;
+  z-index: 0;
+  height: 100vh;
+  height: 100lvh;
+  pointer-events: none;
 }
 
 .content-layer {
@@ -35,7 +38,8 @@
 }
 
 .overlay-layer {
-  position: absolute;
+  position: fixed;
+  pointer-events: none;
   inset: 0;
   background: rgba(0, 0, 0, 0.400); /* semi-transparent overlay */
   z-index: 0;                      /* sits above dotgrid-bg but below content-layer */

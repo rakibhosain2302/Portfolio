@@ -37,7 +37,8 @@
   color: #fff;
   transition:
     color 0.3s ease,
-    background-color 0.3s ease;
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
 
   white-space: nowrap;
   min-width: unset; /* CHANGE */
@@ -82,12 +83,33 @@
   position: relative;
   overflow: hidden;
   height: 230px;
+  border-radius: 0px 20px;
 }
 
 .project-img {
   border-radius: 0px 20px;
-  transition: all 0.6s ease;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   object-fit: cover;
+}
+
+.image-card:hover .project-img {
+  transform: scale(1.06);
+}
+
+.project-img-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #fff;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 159, 252, 0.35), transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(64, 121, 255, 0.4), transparent 55%),
+    linear-gradient(135deg, #1a1a2e, #2a1f5c);
 }
 
 /* Shadow overlay with ::after */
@@ -170,4 +192,25 @@
   border-radius: 6px;
   text-decoration: none;
   font-weight: 600;
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-button:hover {
+  color: #fff;
+  background: #7c7ff5;
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.45);
+  transform: translateY(-2px);
+}
+
+.link-button--muted,
+.link-button--muted:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px dashed rgba(99, 102, 241, 0.6);
+  color: var(--text-secondary);
+  box-shadow: none;
+  transform: none;
+  cursor: default;
 }

@@ -1,4 +1,5 @@
 import { SiCountingworkspro } from "react-icons/si";
+import { motion } from "framer-motion";
 
 import AuroraText from "./GradientText/AuroraText";
 
@@ -38,13 +39,20 @@ const MyProcess = () => {
                 </p>
                 <div className="row">
                     {steps.map((step, index) => (
-                        <div key={index} className="col-md-12 col-lg-3 col-12 mb-4 plan-pad">
+                        <motion.div
+                            key={index}
+                            className="col-md-12 col-lg-3 col-12 mb-4 plan-pad"
+                            initial={{ opacity: 0, y: 40 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, amount: 0.3 }}
+                            transition={{ duration: 0.6, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                        >
                             <div className="p-3 custom-card h-100">
                                 <h3 className="text-start"><AuroraText>{step.number}</AuroraText></h3>
                                 <h5 className="text-start">{step.title}</h5>
                                 <p style={{ textAlign: "justify", fontSize:"16px" }} className="text-white p-text">{step.desc}</p>
                             </div>
-                        </div>
+                        </motion.div>
                     ))}
                 </div>
             </div>

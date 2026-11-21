@@ -91,6 +91,18 @@
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid var(--primary);
   color: #fff;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #8f94fb;
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25);
 }
 
 .contact-form input::placeholder,
