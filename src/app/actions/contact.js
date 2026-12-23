@@ -1,7 +1,8 @@
 "use server";
 
 import { headers } from "next/headers";
-import { site } from "../../lib/site";
+import { SITE_URL, site } from "../../lib/site";
+import { buildContactEmail } from "../../lib/contactEmail";
 
 /*
  * Contact form → email, sent through Resend's HTTP API.
@@ -37,9 +38,6 @@ function rateLimited(ip) {
   if (hits.size > 5000) hits.clear(); // never grow without bound
   return false;
 }
-
-const escapeHtml = (s) =>
-  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 const clean = (v) => (typeof v === "string" ? v.trim() : "");
 
@@ -95,15 +93,12 @@ export async function sendContactMessage(_prevState, formData) {
   }
 
   const subject = values.subject || "Portfolio enquiry";
-  const text = `${values.message}\n\n— ${values.name} <${values.email}>`;
-  const html = `
-    <div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:15px;line-height:1.6;color:#111">
-      <p style="margin:0 0 4px;color:#666;font-size:13px">New message from your portfolio</p>
-      <h2 style="margin:0 0 16px;font-size:18px">${escapeHtml(subject)}</h2>
-      <p style="white-space:pre-wrap;margin:0 0 20px">${escapeHtml(values.message)}</p>
-      <p style="margin:0;color:#444"><strong>${escapeHtml(values.name)}</strong><br>
-        <a href="mailto:${escapeHtml(values.email)}">${escapeHtml(values.email)}</a></p>
-    </div>`;
+  const { html, text } = buildContactEmail({
+    ...values,
+    subject,
+    siteName: `${site.name} Portfolio`,
+    siteUrl: SITE_URL,
+  });
 
   try {
     const res = await fetch("https://api.resend.com/emails", {
