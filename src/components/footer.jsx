@@ -142,7 +142,6 @@ export const Footer = () => {
             {/* Bottom bar */}
             <div className="footer-bottom">
                 <p>&copy; {currentYear} Rakib Hosain. All rights reserved.</p>
-                <p className="footer-bottom__built">Designed &amp; built with Next.js</p>
             </div>
         </footer>
     );

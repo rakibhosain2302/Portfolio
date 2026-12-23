@@ -6,7 +6,7 @@
   position: relative;
   margin-top: 40px;
   /* room for the "Bug fixed!" badge & fixed corner buttons at the screen bottom */
-  padding-bottom: 72px;
+  padding-bottom: 56px;
 }
 
 /* ---------- CTA band ---------- */
@@ -246,9 +246,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 8px 24px;
-  padding: 24px 4px 0;
+  padding: 40px 4px 0;
   font-size: 0.85rem;
   color: rgba(255, 255, 255, 0.5);
 }
