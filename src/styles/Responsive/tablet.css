@@ -3,29 +3,6 @@
     padding: 0px !important;
   }
 
-  .dock-container {
-    top: 16px;
-    left: 12px;
-    width: calc(100% - 24px);
-    transform: none;
-  }
-
-  .dock-icon {
-    width: 60px;
-    height: 60px;
-  }
-
-  .dock-icon svg {
-    font-size: 24px !important;
-  }
-
-  .dock {
-    width: 100%;
-    padding: 14px 20px;
-    gap: 10px;
-    justify-content: space-between;
-  }
-
   .hero .min-vh-100 {
     min-height: auto !important;
     padding-top: 8.5rem;
@@ -44,10 +21,6 @@
     font-size: 2rem !important;
   }
 
-  .experience {
-    padding: 0px !important;
-  }
-
   .gap-3 {
     gap: 12px !important;
   }
@@ -57,23 +30,8 @@
     padding: 0px !important;
   }
 
-  .badge-work {
-    top: -5px;
-    right: -5px;
-  }
-
-  .location {
-    left: -8px;
-    bottom: -20px !important;
-  }
-
-  .about-intro,
   .about-journey-text,
-  .content,
-  .Career-text,
-  .contact-subtitle,
-  .subtitle,
-  .text-center.p {
+  .content {
     width: 100%;
   }
 
@@ -111,102 +69,12 @@
     margin-right: 0 !important;
   }
 
-  .project-card .custom-card {
-    min-height: 100%;
-  }
-
-  .nav-pills {
-    width: min(100%, 34rem);
-  }
-
-  .nav-pills .nav-link {
-    min-width: 0;
-  }
-
   .ab-pad {
     padding-right: 0px !important;
     padding-left: 0px !important;
   }
 
-  .edu {
-    padding: 0px !important;
-  }
-
-  .card-gpa {
-    padding: 6px 12px !important;
-  }
-
-  .exp {
-    margin-top: 10px;
-    padding: 0px !important;
-  }
-
-  .project-pad {
-    padding: 0px !important;
-  }
-
-  .project-img {
-    height: 380px !important;
-  }
-
-  .project-card .custom-card {
-    padding: 24px;
-  }
-
-  .project-name {
-    font-size: 1.25rem;
-  }
-
-  .tech-Section svg {
-    font-size: 24px;
-  }
-
-  .tech-badge {
-    padding: 4px 10px;
-    font-size: 12px;
-  }
-
-  .link-button {
-    font-size: 20px;
-  }
-
-  .tech-icon svg {
-    font-size: 20px !important;
-  }
-
-  .services .custom-card {
-    padding: 20px 20px !important;
-    border-radius: 10px !important;
-    height: 100% !important;
-  }
-
-  .service-title{
-    font-size: 1.25rem !important;
-  }
-
-  .service-description{
-    font-size: 1rem !important;
-  }
-
-  .serv-mb {
-    padding: 0px !important;
-  }
-
-  .plan-pad {
-    padding: 0px !important;
-  }
-
   .p-5 {
     padding: 0rem !important;
-  }
-
-  .contact-info {
-    padding: 0px !important;
-  }
-
-  .contact-form-col {
-    margin-top: 0px !important;
-    margin-bottom: 30px !important;
-    padding: 0px !important;
   }
 }

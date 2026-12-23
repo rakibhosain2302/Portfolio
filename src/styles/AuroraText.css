@@ -2,14 +2,10 @@
   text-align: center;
   font-weight: 700;
   font-size: 2.8rem;
-  background: linear-gradient(
-    90deg,
-    #765cd6,
-    #FF9FFC,
-    #B497CF
-  );
-  background-size: 400% 400%;
+  /* calm indigo → violet, readable on the dark background */
+  background: linear-gradient(90deg, #c7d2fe 0%, #a5b4fc 45%, #c4b5fd 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 
 }

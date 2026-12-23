@@ -5,7 +5,7 @@ import '../../styles/GradientText.css';
 export default function GradientText({
   children,
   className = '',
-  colors = ['#5227FF', '#FF9FFC', '#B497CF', '#4079ff'],
+  colors = ['#e0e7ff', '#a5b4fc', '#c4b5fd', '#a5b4fc'],
   animationSpeed = 10,
   showBorder = false,
   direction = 'horizontal',

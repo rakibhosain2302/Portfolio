@@ -67,31 +67,39 @@ export const services = [
     icon: "BsFront",
     title: "Frontend Development",
     description:
-      "I build modern, responsive, and user-friendly websites using HTML, CSS, JavaScript, Bootstrap, and React.js with clean UI and smooth user experience.",
+      "Modern, fast and accessible interfaces built with clean, maintainable component architecture.",
+    features: ["Reusable React components", "Smooth, purposeful animations", "Cross-browser compatibility"],
+    tech: ["React", "Next.js", "JavaScript", "Bootstrap"],
     color: "#6366F1",
   },
   {
     id: 2,
     icon: "FaLaravel",
-    title: "Laravel Web Application",
+    title: "Laravel Web Applications",
     description:
-      "I develop secure and scalable web applications using PHP, Laravel, MySQL, Blade Template, and REST APIs including authentication systems, dashboards, and CRUD operations.",
-    color: "#e40f0f",
+      "Secure, scalable web applications with well-structured business logic and data models.",
+    features: ["Authentication & role-based access", "Admin dashboards & CRUD modules", "Clean MVC architecture"],
+    tech: ["Laravel", "PHP", "MySQL", "Blade"],
+    color: "#FF2D20",
   },
   {
     id: 3,
     icon: "FiSmartphone",
     title: "Responsive Web Design",
     description:
-      "I create fully responsive websites using HTML, CSS, Bootstrap, Tailwind CSS, and Media Queries optimized for mobile, tablet, and desktop devices.",
+      "Layouts that look and work great on every screen, from small phones to wide desktops.",
+    features: ["Mobile-first layouts", "Fluid grids & typography", "Tested on real devices"],
+    tech: ["HTML5", "CSS3", "Tailwind CSS", "Bootstrap"],
     color: "#10B981",
   },
   {
     id: 4,
     icon: "TbApiApp",
-    title: "API Integration & Backend",
+    title: "API Development & Integration",
     description:
-      "I integrate REST APIs using Laravel, PHP, JavaScript, Axios, Fetch API, and MySQL to build dynamic and connected web applications.",
+      "RESTful APIs and third-party integrations that connect your frontend, backend and services.",
+    features: ["REST API design & development", "Third-party API integration", "Validation & error handling"],
+    tech: ["Laravel", "REST API", "Axios", "Fetch API"],
     color: "#F59E0B",
   },
   {
@@ -99,7 +107,9 @@ export const services = [
     icon: "FiGlobe",
     title: "Website Maintenance",
     description:
-      "I provide website maintenance, bug fixing, performance optimization, and feature updates for Laravel, PHP, React.js, and JavaScript applications.",
+      "Ongoing care that keeps your application stable, fast and up to date.",
+    features: ["Bug fixing & troubleshooting", "Performance optimization", "Feature updates & upgrades"],
+    tech: ["Laravel", "PHP", "React", "JavaScript"],
     color: "#3B82F6",
   },
   {
@@ -107,7 +117,9 @@ export const services = [
     icon: "SiHeroui",
     title: "UI Implementation",
     description:
-      "I convert Figma and design concepts into pixel-perfect interfaces using HTML, CSS, JavaScript, React.js, Bootstrap, and modern animations.",
+      "Figma and design concepts turned into pixel-perfect, production-ready interfaces.",
+    features: ["Figma to code", "Pixel-perfect accuracy", "Interactive micro-animations"],
+    tech: ["Figma", "React", "CSS3", "Framer Motion"],
     color: "#8B5CF6",
   },
 ];

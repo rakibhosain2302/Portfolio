@@ -8,7 +8,9 @@ import ScrollProgressBar from "../components/ScrollProgressBar.jsx";
 import Reveal from "../components/Reveal.jsx";
 import SmoothScroll from "../components/SmoothScroll.jsx";
 import SmartEffects from "../components/SmartEffects.jsx";
+import CursorBubbles from "../components/CursorBubbles.jsx";
 import BackToTop from "../components/BackToTop.jsx";
+import Terminal from "../components/Terminal.jsx";
 import { MotionConfig } from "framer-motion";
 import "../styles/globals.css";
 import "../styles/DotGrid.css";
@@ -67,6 +69,7 @@ export default function Home() {
 
       <SmoothScroll />
       <SmartEffects />
+      <CursorBubbles />
 
       {/* Foreground Content */}
       <div className="position-relative content-layer container">
@@ -134,6 +137,7 @@ export default function Home() {
 
         <ScrollProgressBar />
         <BackToTop />
+        <Terminal />
       </div>
     </div>
     </MotionConfig>

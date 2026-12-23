@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Name style options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    padding: 48px 24px 80px;
+    font-family: Inter, system-ui, sans-serif;
+    color: #e5e7eb;
+    background-color: #0a0a0a;
+    background-image: radial-gradient(#2f293a 1.4px, transparent 1.4px);
+    background-size: 20px 20px;
+  }
+  h1.page { font-size: 1.6rem; text-align: center; margin-bottom: 8px; }
+  .sub { text-align: center; color: #9ca3af; margin-bottom: 40px; font-size: .95rem; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+    gap: 20px;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    padding: 22px 26px 26px;
+    border-radius: 16px;
+    background: rgba(15, 15, 26, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .card.current { opacity: .8; }
+  .card.pick { border-color: rgba(165, 180, 252, .45); box-shadow: 0 0 0 1px rgba(165,180,252,.15), 0 20px 50px -20px rgba(99,102,241,.45); }
+  .head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .letter { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; font-weight: 700; font-size: .85rem; background: rgba(255,255,255,.08); color: #fff; }
+  .label { font-weight: 700; font-size: 1.05rem; }
+  .tag { margin-left: auto; font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; color: #c7d2fe; background: rgba(99,102,241,.18); }
+  .tag.now { color: #fca5a5; background: rgba(239,68,68,.15); }
+  .desc { color: #9ca3af; font-size: .85rem; line-height: 1.5; margin-bottom: 22px; }
+
+  /* mini hero context */
+  .hello {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; padding: 4px 12px; border-radius: 50px; margin-bottom: 12px;
+    border: 1px solid rgba(124,126,236,.3); background: rgba(99,102,241,.1); color: #fff;
+  }
+  .role { margin-top: 10px; font-size: 1.15rem; font-weight: 700; color: #94a3b8; }
+  .role b { color: #a5b4fc; }
+
+  .name {
+    font-size: clamp(2.4rem, 4.2vw, 3.3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    display: flex; flex-wrap: wrap; column-gap: .28em;
+  }
+
+  /* ---------- × current ---------- */
+  .n-now span {
+    background: linear-gradient(180deg, #fff 30%, #b9b4ff 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  /* ---------- A: two-tone display ---------- */
+  .n-a { font-weight: 800; letter-spacing: -0.035em; }
+  .n-a .w1 { color: #fff; }
+  .n-a .w2 {
+    background: linear-gradient(90deg, #a5b4fc, #c4b5fd);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  /* ---------- B: shimmer ---------- */
+  .n-b { font-weight: 800; letter-spacing: -0.03em; }
+  .n-b span {
+    background: linear-gradient(110deg, #e5e7eb 35%, #ffffff 45%, #c7d2fe 50%, #ffffff 55%, #e5e7eb 65%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    animation: shimmer 4.5s ease-in-out infinite;
+  }
+  @keyframes shimmer { 0% { background-position: 100% 0; } 60%, 100% { background-position: -50% 0; } }
+
+  /* ---------- C: solid + outline ---------- */
+  .n-c { font-weight: 900; letter-spacing: -0.02em; text-transform: uppercase; }
+  .n-c .w1 { color: #fff; }
+  .n-c .w2 { color: transparent; -webkit-text-stroke: 1.5px #a5b4fc; }
+
+  /* ---------- D: glow ---------- */
+  .n-d { font-weight: 800; letter-spacing: -0.03em; color: #fff; text-shadow: 0 0 28px rgba(129,140,248,.55), 0 0 2px rgba(255,255,255,.4); }
+
+  /* ---------- E: underline swoosh ---------- */
+  .n-e { font-weight: 800; letter-spacing: -0.03em; color: #fff; }
+  .n-e .w2 { position: relative; }
+  .n-e .w2 svg { position: absolute; left: -2%; bottom: -.18em; width: 104%; height: .32em; overflow: visible; }
+  .n-e .w2 path { fill: none; stroke: url(#swoosh); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 300; stroke-dashoffset: 300; animation: draw 1.4s .4s cubic-bezier(.65,0,.35,1) forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+
+  /* ---------- F: sans + serif italic ---------- */
+  .n-f { font-weight: 800; letter-spacing: -0.03em; color: #fff; align-items: baseline; }
+  .n-f .w2 {
+    font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400;
+    font-size: 1.12em; letter-spacing: 0;
+    background: linear-gradient(90deg, #c7d2fe, #c4b5fd);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    padding-right: .08em;
+  }
+
+  .replay { margin: 30px auto 0; display: block; padding: 10px 18px; border-radius: 10px; border: 1px solid rgba(129,140,248,.45); background: rgba(99,102,241,.14); color: #e0e7ff; font: 600 .9rem Inter, sans-serif; cursor: pointer; }
+</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute">
+    <defs><linearGradient id="swoosh" x1="0" x2="1"><stop offset="0" stop-color="#818cf8"/><stop offset="1" stop-color="#c4b5fd"/></linearGradient></defs>
+  </svg>
+
+  <h1 class="page">Name style options</h1>
+  <p class="sub">Each card shows the name inside a mini hero. Tell me the letter you like (A–F).</p>
+
+  <div class="grid">
+    <div class="card current">
+      <div class="head"><span class="letter">×</span><span class="label">Current</span><span class="tag now">Now</span></div>
+      <p class="desc">White fading to lavender at the bottom. Fine, but a bit plain and the gradient is hard to notice.</p>
+      <span class="hello">👋 HELLO, I'M</span>
+      <h2 class="name n-now"><span>Rakib</span><span>Hosain</span></h2>
+      <p class="role">A <b>Full Stack Developer</b></p>
+    </div>
+
+    <div class="card pick">
+      <div class="head"><span class="letter">A</span><span class="label">Two-tone display</span><span class="tag">Recommended</span></div>
+      <p class="desc">Bold, tight letters. First name solid white, surname in the soft indigo gradient of your theme. Clean and modern.</p>
+      <span class="hello">👋 HELLO, I'M</span>
+      <h2 class="name n-a"><span class="w1">Rakib</span><span class="w2">Hosain</span></h2>
+      <p class="role">A <b>Full Stack Developer</b></p>
+    </div>
+
+    <div class="card">
+      <div class="head"><span class="letter">B</span><span class="label">Silver shimmer</span></div>
+      <p class="desc">Silver-white text with a slow light passing across it every few seconds. Premium, subtle movement.</p>
+      <span class="hello">👋 HELLO, I'M</span>
+      <h2 class="name n-b"><span>Rakib</span><span>Hosain</span></h2>
+      <p class="role">A <b>Full Stack Developer</b></p>
+    </div>
+
+    <div class="card">
+      <div class="head"><span class="letter">C</span><span class="label">Solid + outline</span></div>
+      <p class="desc">Uppercase. First name solid, surname only outlined in indigo. Bold, editorial, eye-catching.</p>
+      <span class="hello">👋 HELLO, I'M</span>
+      <h2 class="name n-c"><span class="w1">Rakib</span><span class="w2">Hosain</span></h2>
+      <p class="role">A <b>Full Stack Developer</b></p>
+    </div>
+
+    <div class="card">
+      <div class="head"><span class="letter">D</span><span class="label">Soft glow</span></div>
+      <p class="desc">Pure white with a soft indigo glow behind it, like a neon sign turned down low.</p>
+      <span class="hello">👋 HELLO, I'M</span>
+      <h2 class="name n-d"><span>Rakib</span><span>Hosain</span></h2>
+      <p class="role">A <b>Full Stack Developer</b></p>
+    </div>
+
+    <div class="card">
+      <div class="head"><span class="letter">E</span><span class="label">Underline swoosh</span></div>
+      <p class="desc">White name with a hand-drawn indigo line that draws itself under the surname when the page loads.</p>
+      <span class="hello">👋 HELLO, I'M</span>
+      <h2 class="name n-e"><span class="w1">Rakib</span><span class="w2">Hosain<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M3 14 C 50 4, 120 2, 197 9" /></svg></span></h2>
+      <p class="role">A <b>Full Stack Developer</b></p>
+    </div>
+
+    <div class="card">
+      <div class="head"><span class="letter">F</span><span class="label">Sans + serif italic</span></div>
+      <p class="desc">Bold sans first name, elegant serif-italic surname in lavender. Very trendy on designer and agency sites.</p>
+      <span class="hello">👋 HELLO, I'M</span>
+      <h2 class="name n-f"><span class="w1">Rakib</span><span class="w2">Hosain</span></h2>
+      <p class="role">A <b>Full Stack Developer</b></p>
+    </div>
+  </div>
+
+  <button class="replay" onclick="location.reload()">Replay animations</button>
+</body>
+</html>

@@ -4,38 +4,6 @@
     padding-left: 0 !important;
   }
 
-  .dock {
-    width: 100%;
-    padding: 9px 12px;
-    gap: 6px;
-    justify-content: space-evenly;
-  }
-
-  .dock-icon {
-    width: 33px;
-    height: 33px;
-  }
-
-  .dock-label-inline {
-    font-size: 13px;
-  }
-
-  .hire-me {
-    font-size: 13px;
-  }
-
-  .dock-visible {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateX(0) translateY(0);
-  }
-
-  .dock-hidden {
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(-120%);
-  }
-
   .hero .hello {
     font-size: 12px;
   }
@@ -44,34 +12,14 @@
     font-size: 24px;
   }
 
-  .hr-subtitle {
-    text-align: justify;
-  }
-
   .gradient-typewriter {
     font-size: 17px;
     font-weight: 800px;
   }
 
-  .hero .expolor-btn {
-    font-size: 15px;
-  }
-
-  .hero-socials a {
-    border-radius: 6px;
-  }
-
-  .hero-socials .md-mt-2 {
-    font-size: 15px;
-  }
-
   .text-gradient {
     font-size: 24px;
     font-weight: 600;
-  }
-
-  .about-intro {
-    font-size: 14px;
   }
 
   .stats-section {
@@ -101,59 +49,8 @@
     padding-top: 0 !important;
   }
 
-  .career-section .custom-card {
-    border-radius: 10px;
-    padding: 14px;
-  }
-
-  .edu .p-text {
-    font-size: 14px !important;
-    text-align: justify !important;
-  }
-
   .mr-bottom {
     margin-bottom: 10px !important;
-  }
-
-  .nav-pills {
-    width: 330px !important;
-    gap: 4px;
-    border-radius: 8px;
-    margin-left: -10px;
-  }
-
-  .nav-pills .nav-link {
-    font-size: 11px;
-    padding: 7px 2px;
-    min-width: unset;
-  }
-  .nav-pills .nav-link.active {
-    width: 33px !important;
-  }
-
-  .project-card .custom-card {
-    border-radius: 8px;
-    padding: 12px;
-  }
-
-  .tech-tags {
-    gap: 2px;
-  }
-
-  .serv-mb {
-    margin-bottom: 8px !important;
-  }
-
-  .con-title {
-    font-size: 14px !important;
-  }
-
-  .con-info {
-    font-size: 14px !important;
-  }
-
-  .info-item p {
-    line-height: 1;
   }
 
   .bTn-text {
@@ -175,34 +72,20 @@
   }
 
   .header-title {
-    font-size: 13px;
-    padding: 8px 14px;
+    font-size: 11px;
+    gap: 8px;
+    padding: 4px 13px 4px 4px;
     margin-bottom: 1rem;
   }
 
-  /* .dock {
-    padding: 8px 10px;
-  } */
-
-  .dock-container {
-    --icon-size: 34px !important;
+  .header-title > svg {
+    width: 24px;
+    height: 24px;
+    padding: 5px;
   }
 
   .hello {
     font-size: 12px;
-  }
-
-  .experience {
-    gap: 0.75rem !important;
-  }
-
-  .experience p {
-    font-size: 14px;
-  }
-
-  .social-container a {
-    width: 100%;
-    min-width: 0;
   }
 
   .hero-imageV2 {
@@ -224,54 +107,7 @@
     --logoloop-logoHeight: 24px;
   }
 
-  .image-card {
-    height: 200px;
-  }
-
-  .image-card::before {
-    padding: 12px;
-    font-size: 13px;
-  }
-
-  .nav-pills .nav-link {
-    min-width: 100%;
-    flex-basis: 100%;
-  }
-
-  .card-gpa,
-  .duration,
-  .time {
-    font-size: 12px;
-  }
-
   .contact-title {
     font-size: 2rem;
-  }
-
-  .contact-subtitle,
-  .cont-title {
-    font-size: 1rem;
-  }
-
-  .contact-form {
-    padding: 20px 16px;
-  }
-
-  .custom-button,
-  .custom-body {
-    text-align: left;
-  }
-
-  .info-icon {
-    font-size: 22px;
-  }
-
-  .icon-info {
-    margin-right: 20px !important;
-  }
-
-  .footer .container.custom-card {
-    padding-left: 1rem;
-    padding-right: 1rem;
   }
 }

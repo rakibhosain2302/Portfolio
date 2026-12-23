@@ -1,12 +1,254 @@
-.scroll-progress-bar {
+/* ==========================================================
+   Scroll progress — bar + a bug riding its tip
+   At the end of the page the bug gets squashed: "Bug fixed!"
+   ========================================================== */
+
+.scroll-progress {
   position: fixed;
-  bottom: 0;
   left: 0;
   right: 0;
+  bottom: 0;
   height: 3px;
-  will-change: transform;
-  background: linear-gradient(90deg, #5227FF, #FF9FFC, #B497CF, #4079ff);
   z-index: 999;
+  pointer-events: none;
+}
+
+.scroll-progress__track {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.scroll-progress-bar {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6, #a5b4fc);
   transform-origin: left;
-  box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.6);
+  transition: background 0.4s ease;
+}
+
+.scroll-progress.is-caught .scroll-progress-bar {
+  background: linear-gradient(90deg, #6366f1, #10b981);
+}
+
+/* ---------- Hunt (anchor at the bar tip) ---------- */
+.hunt {
+  position: absolute;
+  bottom: 3px;
+  width: 0;
+  height: 0;
+  will-change: left;
+}
+
+.hunt__stage {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: block;
+  width: 34px;
+  height: 24px;
+}
+
+/* every svg here opts out of the global `svg { max-width: 100% }` */
+.hunt svg {
+  display: block;
+  max-width: none;
+  overflow: visible;
+}
+
+/* ---------- Bug ---------- */
+.hunt__bug-wrap {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  animation: bugScurry 0.5s ease-in-out infinite;
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.hunt-bug {
+  width: 34px;
+  height: 24px;
+  filter: drop-shadow(0 0 6px rgba(244, 63, 94, 0.55));
+}
+
+@keyframes bugScurry {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 1px -1.5px;
+  }
+}
+
+/* legs alternate like a little trot */
+.hunt-bug__legs {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hunt-bug__legs--a {
+  animation: bugLegs 0.18s linear infinite alternate;
+}
+
+.hunt-bug__legs--b {
+  animation: bugLegs 0.18s linear infinite alternate-reverse;
+}
+
+@keyframes bugLegs {
+  from {
+    transform: skewX(-14deg);
+  }
+  to {
+    transform: skewX(14deg);
+  }
+}
+
+
+.hunt__label,
+.hunt__fixed {
+  position: absolute;
+  bottom: 34px;
+  left: -17px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  font-family: var(--bs-font-monospace);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: rgba(12, 12, 24, 0.88);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  transition:
+    opacity 0.3s ease,
+    translate 0.3s ease;
+}
+
+.hunt__label {
+  color: #e0e7ff;
+  border: 1px solid rgba(99, 102, 241, 0.5);
+}
+
+.hunt__label-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f43f5e;
+  animation: labelBlink 1s steps(2, start) infinite;
+}
+
+@keyframes labelBlink {
+  to {
+    visibility: hidden;
+  }
+}
+
+.hunt__percent {
+  color: #7dd3fc;
+}
+
+.hunt__fixed {
+  /* lives on .scroll-progress (not on the bug), centred on the screen */
+  left: 50%;
+  bottom: 12px;
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.55);
+  opacity: 0;
+  translate: 0 6px;
+}
+
+/* ---------- Caught! ---------- */
+.scroll-progress.is-caught .hunt__bug-wrap {
+  opacity: 0;
+  transform: scale(0.3) rotate(25deg);
+  animation: none;
+}
+
+.scroll-progress.is-caught .hunt__ripple {
+  animation: huntRipple 0.6s ease-out;
+}
+
+@keyframes huntRipple {
+  from {
+    opacity: 1;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+.scroll-progress.is-caught .hunt__label {
+  opacity: 0;
+  translate: 0 -6px;
+}
+
+.scroll-progress.is-caught .hunt__fixed {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Mobile-only percentage that trails behind the bug (left of it) */
+.hunt__mini {
+  display: none;
+  position: absolute;
+  right: 32px; /* bug width (28px) + a small gap */
+  bottom: 3px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-family: var(--bs-font-monospace);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: #7dd3fc;
+  background: rgba(12, 12, 24, 0.88);
+  border: 1px solid rgba(99, 102, 241, 0.5);
+  transition: opacity 0.3s ease;
+}
+
+.scroll-progress.is-caught .hunt__mini {
+  opacity: 0;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 575.98px) {
+  .hunt__label {
+    display: none;
+  }
+
+  .hunt__mini {
+    display: block;
+  }
+
+  .hunt__fixed {
+    bottom: 8px;
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .hunt-bug {
+    width: 28px;
+    height: 20px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hunt__bug-wrap,
+  .hunt-bug__legs--a,
+  .hunt-bug__legs--b,
+  .hunt__label-dot {
+    animation: none;
+  }
 }

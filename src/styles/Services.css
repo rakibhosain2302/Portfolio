@@ -1,74 +1,569 @@
+/* ==========================================================
+   Services — architecture diagram + call to action
+   ========================================================== */
 
 .services-container {
   margin: 0 auto;
 }
 
-.services .custom-card {
-  padding: 30px 30px;
-  border-radius: 15px;
-  height: 300px;
-  border: 1px solid rgba(99, 102, 241, 0.6);
-  transition: all 0.4s ease;
+.services-subtitle {
+  max-width: 660px;
+  margin: 0 auto 48px;
+  line-height: 1.7;
+}
+
+/* ==========================================================
+   Architecture diagram
+   ========================================================== */
+.arch-board {
   position: relative;
+  border-radius: 22px;
+  background:
+    radial-gradient(rgba(165, 180, 252, 0.12) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(160deg, rgba(20, 20, 38, 0.9), rgba(12, 12, 24, 0.92));
+  border: 1px solid rgba(129, 140, 248, 0.25);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
   overflow: hidden;
 }
 
-.service-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), transparent);
-  opacity: 0;
-  transition: all 0.4s ease;
-}
-
-.service-card:hover {
-  border-color: var(--primary);
-  box-shadow: 0 20px 40px rgba(99, 102, 241, 0.1);
-}
-
-.service-icon {
-  width: 60px;
-  height: 60px;
-  border-radius: 12px;
+.arch-board__bar {
   display: flex;
   align-items: center;
-  justify-content: center;
-  margin-bottom: 20px;
-  transition: all 0.3s ease;
+  gap: 14px;
+  padding: 12px 18px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  color: rgba(224, 231, 255, 0.55);
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-.service-title {
-  font-size: 1.3rem;
-  margin-bottom: 15px;
+.arch-board__dots {
+  display: flex;
+  gap: 6px;
+}
+
+.arch-board__dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.arch-board__file {
+  flex: 1;
+}
+
+.arch-board__legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.arch-board__legend-line {
+  width: 26px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #a5b4fc 0 6px, transparent 6px 10px);
+}
+
+/* ---------- tiers ---------- */
+.arch {
+  --gap: 46px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: var(--gap);
+  padding: 30px 28px 0;
+}
+
+.arch-tier {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.arch-tier__head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed rgba(165, 180, 252, 0.22);
+}
+
+.arch-tier__num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  color: #818cf8;
+}
+
+.arch-tier__label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e0e7ff;
+}
+
+.arch-tier__caption {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.arch-tier__body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* two nodes in one tier: a bracket merges them into the outgoing link */
+.arch-tier__body.has-many::before {
+  content: "";
+  position: absolute;
+  top: 25%;
+  bottom: 25%;
+  right: -16px;
+  width: 16px;
+  border: 2px dashed rgba(165, 180, 252, 0.5);
+  border-left: 0;
+  border-radius: 0 10px 10px 0;
+  pointer-events: none;
+}
+
+/* ---------- connector between tiers ---------- */
+.arch-link {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--gap) * -1);
+  width: var(--gap);
+  height: 2px;
+  margin-top: -1px;
+  background: repeating-linear-gradient(90deg, rgba(165, 180, 252, 0.7) 0 6px, transparent 6px 10px);
+  pointer-events: none;
+}
+
+.arch-link::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  border: 5px solid transparent;
+  border-left: 7px solid #a5b4fc;
+  border-right: 0;
+  transform: translateY(-50%);
+}
+
+.arch-link i {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 10px #a5b4fc, 0 0 2px #fff;
+  animation: archFlow 1.8s linear infinite;
+}
+
+@keyframes archFlow {
+  0% { left: 0; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { left: calc(100% - 8px); opacity: 0; }
+}
+
+/* ---------- node (service box) ---------- */
+.arch-node {
+  --accent: var(--primary);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 14px 14px 14px 16px;
+  border-radius: 14px;
+  background: rgba(16, 16, 30, 0.92);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, rgba(255, 255, 255, 0.08));
+  box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.8);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.35s ease;
+}
+
+/* accent strip on the left, like a diagram swimlane */
+.arch-node::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 14px;
+  bottom: 14px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+}
+
+.arch-node:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  box-shadow: 0 18px 40px -16px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.arch-node__head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.arch-node__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  font-size: 15px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.arch-node__title {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
   color: var(--text-primary);
 }
 
-.service-description {
-  font-size: 0.95rem;
-  line-height: 1.6;
-  margin-bottom: 20px;
-  text-align: justify;
+.arch-node__desc {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.arch-node__features {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 8px 0 0;
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.arch-node__features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: #d1d5db;
+}
+
+.arch-node__features svg {
+  flex: none;
+  margin-top: 2px;
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+.arch-node__tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.arch-node__tech span {
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.66rem;
+  white-space: nowrap;
+  color: #c7d2fe;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* data store (not a service) */
+.arch-node--infra {
+  background: rgba(16, 16, 30, 0.6);
+  border-style: dashed;
+}
+
+.arch-db {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.arch-db li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #e5e7eb;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.arch-db svg {
+  font-size: 1.1rem;
+}
+
+/* ---------- cross-cutting operations band ---------- */
+.arch-ops__ticks {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: 46px;
+  padding: 0 28px;
+}
+
+.arch-ops__ticks i {
+  justify-self: center;
+  width: 2px;
+  height: 34px;
+  background: repeating-linear-gradient(180deg, rgba(59, 130, 246, 0.6) 0 5px, transparent 5px 9px);
+}
+
+.arch-ops {
+  margin: 0 28px 28px;
+}
+
+.arch-ops .arch-node--wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.5fr) auto;
+  grid-template-areas:
+    "head features tech"
+    "desc features tech";
+  align-items: center;
+  column-gap: 28px;
+  row-gap: 4px;
+  padding: 14px 20px;
+  border-style: dashed;
+}
+
+.arch-ops .arch-node--wide .arch-node__head { grid-area: head; }
+.arch-ops .arch-node--wide .arch-node__title { font-size: 0.98rem; }
+.arch-ops .arch-node--wide .arch-node__desc { grid-area: desc; }
+
+/* features run in one row instead of a column */
+.arch-ops .arch-node--wide .arch-node__features {
+  grid-area: features;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding: 0 0 0 28px;
+  border-top: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.arch-ops .arch-node--wide .arch-node__tech {
+  grid-area: tech;
+  max-width: 280px;
+  justify-content: flex-end;
+}
+
+/* ---------- smaller screens: tiers stack, connectors run down ---------- */
+@media (max-width: 1199.98px) {
+  .arch {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 40px;
+    column-gap: 24px;
+  }
+
+  .arch-link,
+  .arch-ops__ticks,
+  .arch-tier__body.has-many::before {
+    display: none;
+  }
+
+  .arch-ops {
+    margin-top: 28px;
+  }
+
+  .arch-ops .arch-node--wide {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "head head"
+      "desc features"
+      "tech features";
+  }
+
+  .arch-ops .arch-node--wide .arch-node__tech {
+    max-width: none;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .arch {
+    grid-template-columns: 1fr;
+    padding: 22px 16px 0;
+    row-gap: 44px;
+  }
+
+  /* vertical connector under each tier */
+  .arch-link {
+    display: block;
+    top: auto;
+    bottom: -44px;
+    left: 50%;
+    right: auto;
+    width: 2px;
+    height: 44px;
+    margin: 0 0 0 -1px;
+    background: repeating-linear-gradient(180deg, rgba(165, 180, 252, 0.7) 0 6px, transparent 6px 10px);
+  }
+
+  .arch-link::after {
+    right: auto;
+    top: auto;
+    bottom: -1px;
+    left: 50%;
+    border: 5px solid transparent;
+    border-top: 7px solid #a5b4fc;
+    border-bottom: 0;
+    transform: translateX(-50%);
+  }
+
+  .arch-link i {
+    left: 50%;
+    top: 0;
+    margin: 0 0 0 -3.5px;
+    animation-name: archFlowDown;
+  }
+
+  .arch-ops {
+    margin: 28px 16px 16px;
+  }
+
+  .arch-ops .arch-node--wide {
+    grid-template-columns: 1fr;
+    grid-template-areas: "head" "desc" "features" "tech";
+    row-gap: 9px;
+  }
+
+  .arch-ops .arch-node--wide .arch-node__features {
+    flex-direction: column;
+    padding: 8px 0 0;
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .arch-board__legend {
+    display: none;
+  }
+}
+
+@keyframes archFlowDown {
+  0% { top: 0; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { top: calc(100% - 8px); opacity: 0; }
+}
+
+/* ---------- CTA ---------- */
+.services-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 48px;
+  padding: 28px 32px;
+  border-radius: 20px;
+  background: linear-gradient(120deg, rgba(99, 102, 241, 0.18), rgba(6, 182, 212, 0.08));
+  border: 1px solid rgba(99, 102, 241, 0.4);
+}
+
+.services-cta__title {
+  margin: 0 0 4px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.services-cta__text {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.services-cta__btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-weight: 600;
   color: #fff;
+  text-decoration: none;
+  background: var(--primary);
+  box-shadow: 0 10px 30px rgba(99, 102, 241, 0.35);
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
 }
 
-.service-line {
-  height: 3px;
-  border-radius: 2px;
-  width: 0;
+.services-cta__btn svg {
+  transition: transform 0.3s ease;
 }
 
-@media (max-width: 768px) {
-  .services-grid {
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
+.services-cta__btn:hover,
+.services-cta__btn:focus-visible {
+  color: #fff;
+  background: #4f46e5;
+  box-shadow: 0 14px 36px rgba(99, 102, 241, 0.5);
+}
+
+.services-cta__btn:hover svg {
+  transform: translateX(4px);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 767.98px) {
+  .services-subtitle {
+    margin-bottom: 32px;
+    text-align: justify !important;
   }
 
-  .service-card {
-    padding: 30px 20px;
+  .services-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px 20px;
+    margin-top: 32px;
   }
 
-  .service-title {
-    font-size: 1.1rem;
+  .services-cta__btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-node,
+  .services-cta__btn {
+    transition: none;
+  }
+
+  .arch-node:hover {
+    transform: none;
+  }
+
+  .arch-link i {
+    animation: none;
+    opacity: 0;
   }
 }

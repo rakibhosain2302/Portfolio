@@ -1,28 +1,4 @@
 @media (max-width: 767.98px) {
-  /* navbar section start */
-
-  .dock {
-    width: 100%;
-    padding: 9px 12px;
-    gap: 6px;
-    justify-content: space-evenly;
-  }
-
-  .dock-icon {
-    width: 35px;
-    height: 35px;
-  }
-
-  .dock-label-inline {
-    font-size: 14px;
-  }
-
-  .hire-me {
-    font-size: 14px;
-    padding-right: 10px;
-    border-right: 2px solid var(--primary);
-  }
-  /* navbar section end */
   /* hero section starts */
   .header-title {
     margin-bottom: 1.5rem;
@@ -30,17 +6,6 @@
 
   section {
     padding: 0px;
-  }
-
-  .dock-container {
-    top: 10px;
-    left: 12px;
-    width: calc(100% - 24px);
-    transform: none;
-  }
-
-  .md-mt-2 {
-    margin-top: 6px;
   }
 
   .hero .min-vh-100 {
@@ -54,75 +19,16 @@
     gap: 6px;
   }
 
-  .hero-actions,
-  .about-actions,
-  .footer-actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .hero-action-btn,
-  .about-actions button,
-  .about-actions a,
-  .footer-action-btn,
-  .contact-submit-btn {
-    width: 100%;
-  }
-
-  .hero-action-btn .glare-hover,
-  .about-actions .glare-hover,
-  .footer-action-btn .glare-hover,
-  .contact-submit-btn .glare-hover {
-    width: 100% !important;
-  }
-
-  .social-container a {
-    width: calc(50% - 5px);
-    min-width: 140px;
-    flex: 1 1 160px;
-  }
-
   .right-col {
     margin-top: 3rem;
     padding-inline: 0.75rem;
   }
 
-  .badge-work {
-    padding: 6px 10px;
-    display: inline-flex;
-    font-size: 12px;
-    margin-bottom: 0.75rem;
-    top: -10px !important;
-  }
-
-  .location {
-    font-size: 12px;
-    padding: 4px 10px;
-    left: 0px !important;
-    bottom: 0px;
-    display: inline-flex;
-    margin: 0;
-  }
-
-  .location svg {
-    font-size: 22px !important;
-  }
-
-  .location .md-mt-1 {
-    margin-top: 2px;
-  }
-
   /* hero section Ends */
 
   /* About Section Start */
-  .about-intro,
   .about-journey-text,
-  .content,
-  .Career-text,
-  .contact-subtitle,
-  .subtitle,
-  .text-center.p,
-  .cont-title {
+  .content {
     width: 100%;
     text-align: justify !important;
     font-size: 18px;
@@ -148,72 +54,13 @@
   }
   /* Skills Section End */
 
-  /* milestone Section start */
-
-  .card-title {
-    font-size: 16px;
-    line-height: 1.4;
-  }
-
-  .card-title-edu {
-    font-size: 18px;
-  }
-
-  .card-gpa {
-    font-size: 12px !important;
-    padding: 2px 12px;
-  }
-
-  .custom-card .edu-card .text-white.p {
-    text-align: justify;
-  }
-
-  .edu-label {
-    margin-bottom: 15px !important;
-  }
-
-  .ex-label {
-    margin-top: 30px;
-    margin-bottom: 15px !important;
-    font-size: 13px;
-    padding: 8px 14px;
-  }
-
-  .Present {
-    margin-left: 4px;
-  }
-  /* Milestons Section End */
-
   /* Project Section Starts */
-  .stats-card,
-  .project-card .custom-card {
+  .stats-card {
     min-height: auto;
   }
 
   .stat-box {
     margin-right: 0 !important;
-  }
-
-  .nav-pills {
-    width: 100%;
-  }
-
-  .nav-pills .nav-link {
-    min-width: 100px !important;
-  }
-
-  .nav-pills .nav-link.active {
-    width: 120px;
-  }
-
-  .tech-badge {
-    border-radius: 14px;
-    padding: 2px 8px;
-    font-size: 10px;
-  }
-
-  .link-section {
-    flex-direction: column;
   }
 
   /* project section end */
@@ -230,30 +77,7 @@
     margin-bottom: 30px;
   }
 
-  .services .custom-card {
-    padding: 20px 20px 0px;
-    border-radius: 15px;
-    height: 100%;
-  }
-
   /* service Section ends */
-
-  /* My Workflow Section Start */
-
-  .m-plan-text {
-    text-align: justify !important;
-    margin-bottom: 40px !important;
-  }
-
-  /* My Workflow Section Ends */
-
-  /* FAQ Section Start */
-
-  .m-fqa-text {
-    text-align: justify !important;
-  }
-
-  /* FAQ Section Ends */
 
   .contact-section {
     padding-bottom: 5rem;
@@ -261,14 +85,5 @@
 
   .contact-title {
     font-size: 1.9rem !important;
-  }
-
-  .contact-form {
-    margin-top: 0;
-  }
-
-  .faq-section {
-    padding-left: 0rem !important;
-    padding-right: 0rem !important;
   }
 }

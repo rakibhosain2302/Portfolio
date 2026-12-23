@@ -13,7 +13,11 @@ export default function Reveal({
   id,
   delay = 0,
   y = 40,
-  amount = 0.12,
+  // Reveal once the section's top edge is 15% up from the bottom of the
+  // screen. A fraction of the element ("amount: 0.12") never triggers on
+  // phones when the section is taller than the screen divided by that
+  // fraction (Projects is ~8800px tall on mobile), leaving it invisible.
+  margin = "0px 0px -15% 0px",
   className = "",
 }) {
   return (
@@ -22,7 +26,7 @@ export default function Reveal({
       className={`reveal-section ${className}`.trim()}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount }}
+      viewport={{ once: true, amount: "some", margin }}
       transition={{ duration: 0.8, ease: smoothEase, delay }}
     >
       {children}

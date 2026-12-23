@@ -153,6 +153,12 @@ html {
   /* keep anchored sections clear of the fixed dock */
   scroll-padding-top: 90px;
   -webkit-text-size-adjust: 100%;
+  /* Nothing may widen the page sideways. On phones a page wider than the
+     screen makes the browser zoom out / pan, and fixed bars at the bottom
+     (scroll progress) slide off screen. `clip` (not `hidden`) keeps
+     position: sticky working; `hidden` is the fallback for old browsers. */
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -170,6 +176,7 @@ body {
   background-attachment: fixed;
   color: var(--text-primary);
   overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -213,7 +220,7 @@ html.lenis.lenis-smooth {
 .back-to-top {
   position: fixed;
   right: 22px;
-  bottom: 22px;
+  bottom: 46px;
   z-index: 60;
   width: 52px;
   height: 52px;
@@ -251,7 +258,7 @@ html.lenis.lenis-smooth {
 @media (max-width: 575px) {
   .back-to-top {
     right: 14px;
-    bottom: 14px;
+    bottom: 38px;
     width: 46px;
     height: 46px;
   }
@@ -442,32 +449,107 @@ html {
   }
 }
 
+/* ==========================================================
+   Section badge (eyebrow) — glass pill, gradient hairline border,
+   icon chip, live dot and a slow light sweep
+   ========================================================== */
 .header-title {
-  font-size: 16px;
-  font-weight: bold;
-  border: 1px solid rgba(99, 102, 241, 0.6);
-  box-shadow: 0 20px 60px rgba(99, 102, 241, 0.2);
-  border-radius: 50px;
-  padding: 10px 20px;
-  display: inline-block;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 50px;
+  padding: 5px 16px 5px 5px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  overflow: hidden;
+  isolation: isolate;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c7d2fe;
+  background:
+    linear-gradient(rgba(14, 14, 28, 0.82), rgba(14, 14, 28, 0.82)) padding-box,
+    linear-gradient(135deg, rgba(165, 180, 252, 0.6), rgba(139, 92, 246, 0.12) 45%, rgba(165, 180, 252, 0.45)) border-box;
+  backdrop-filter: blur(8px);
+  box-shadow:
+    0 8px 28px rgba(99, 102, 241, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
+/* live dot after the label */
+.header-title::before {
+  content: "";
+  order: 2;
+  width: 6px;
+  height: 6px;
+  margin-left: 2px;
+  border-radius: 50%;
+  background: #a5b4fc;
+  box-shadow: 0 0 0 0 rgba(165, 180, 252, 0.6);
+  animation: badgeDot 2.4s ease-out infinite;
+}
+
+/* light sweep */
+.header-title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgba(165, 180, 252, 0.14) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: badgeSweep 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* icon sits in its own gradient chip */
+.header-title > svg {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin: 0 !important;
+  padding: 6px;
+  border-radius: 50%;
+  color: #e0e7ff;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.55), rgba(139, 92, 246, 0.35));
+  box-shadow:
+    0 0 0 1px rgba(165, 180, 252, 0.25),
+    0 4px 12px rgba(99, 102, 241, 0.35);
+}
+
+.header-title > span,
+.header-title {
+  white-space: nowrap;
+}
+
+@keyframes badgeDot {
+  0% { box-shadow: 0 0 0 0 rgba(165, 180, 252, 0.55); }
+  70%, 100% { box-shadow: 0 0 0 7px rgba(165, 180, 252, 0); }
+}
+
+@keyframes badgeSweep {
+  0%, 55% { transform: translateX(-100%); }
+  85%, 100% { transform: translateX(100%); }
+}
+
+/* gentler pulse than before — breathes instead of popping */
 .pop-up-icon {
   display: inline-block;
-  animation: pulsePop 1.4s ease-in-out infinite;
-  color: rgba(99, 102, 241, 0.9);
+  animation: pulsePop 2.8s ease-in-out infinite;
 }
 
 @keyframes pulsePop {
-  0% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.2);
-  }
-  100% {
-    transform: scale(1);
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-title::before,
+  .header-title::after,
+  .pop-up-icon {
+    animation: none;
   }
 }
 
@@ -572,4 +654,346 @@ html body .hro-btn:hover .btn-icon {
 
 html body .dock-label-inline {
   animation: none !important;
+}
+
+/* Section links (data-scroll-to) — no href, so no "#hash" in the URL */
+[data-scroll-to] {
+  cursor: pointer;
+}
+
+/* ==========================================================
+   GitHub icons — gentle idle "wave", playful wiggle on hover
+   ========================================================== */
+.gh-icon {
+  transform-origin: 50% 60%;
+  animation: gh-idle 6s ease-in-out infinite;
+  transition: filter 0.3s ease, color 0.3s ease;
+}
+
+/* stagger so icons on screen don't all move together */
+.site-nav .gh-icon { animation-delay: 0.4s; }
+.hero .gh-icon { animation-delay: 1.6s; }
+.contact-section .gh-icon { animation-delay: 2.8s; }
+.site-footer .gh-icon { animation-delay: 4s; }
+
+@keyframes gh-idle {
+  0%, 84%, 100% { transform: rotate(0) scale(1); }
+  87% { transform: rotate(-12deg) scale(1.08); }
+  90% { transform: rotate(10deg) scale(1.08); }
+  93% { transform: rotate(-6deg) scale(1.04); }
+  96% { transform: rotate(3deg) scale(1.02); }
+}
+
+a:hover .gh-icon,
+a:focus-visible .gh-icon {
+  animation: gh-wave 0.7s ease-in-out both;
+  filter: drop-shadow(0 0 6px rgba(165, 180, 252, 0.75));
+}
+
+@keyframes gh-wave {
+  0% { transform: rotate(0) scale(1); }
+  20% { transform: rotate(-16deg) scale(1.18); }
+  40% { transform: rotate(14deg) scale(1.18); }
+  60% { transform: rotate(-8deg) scale(1.14); }
+  80% { transform: rotate(4deg) scale(1.12); }
+  100% { transform: rotate(0) scale(1.12); }
+}
+
+/* ==========================================================
+   LinkedIn icons — soft hop idle, springy bounce on hover
+   ========================================================== */
+.li-icon {
+  transform-origin: 50% 100%;
+  animation: li-idle 6s ease-in-out infinite;
+  animation-delay: 2.2s;
+  transition: filter 0.3s ease;
+}
+
+@keyframes li-idle {
+  0%, 84%, 100% { transform: translateY(0) scale(1, 1); }
+  87% { transform: translateY(0) scale(1.08, 0.9); }
+  91% { transform: translateY(-4px) scale(0.95, 1.07); }
+  95% { transform: translateY(0) scale(1.04, 0.96); }
+}
+
+a:hover .li-icon,
+a:focus-visible .li-icon {
+  animation: li-bounce 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  filter: drop-shadow(0 0 6px rgba(96, 165, 250, 0.8));
+}
+
+@keyframes li-bounce {
+  0% { transform: translateY(0) scale(1, 1); }
+  25% { transform: translateY(0) scale(1.15, 0.85); }
+  55% { transform: translateY(-6px) scale(0.92, 1.12) rotate(-6deg); }
+  80% { transform: translateY(0) scale(1.08, 0.94); }
+  100% { transform: translateY(0) scale(1.1); }
+}
+
+/* ==========================================================
+   Mail icons — "new mail" jiggle idle, swoosh (sent!) on hover
+   ========================================================== */
+.mail-icon {
+  transform-origin: 50% 50%;
+  animation: mail-idle 6s ease-in-out infinite;
+  animation-delay: 3.4s;
+  transition: filter 0.3s ease;
+}
+
+.contact-section .mail-icon { animation-delay: 1s; }
+.site-footer .mail-icon { animation-delay: 4.6s; }
+
+@keyframes mail-idle {
+  0%, 84%, 100% { transform: translate(0, 0) rotate(0); }
+  86% { transform: translate(0, -2px) rotate(-8deg); }
+  88% { transform: translate(0, -2px) rotate(8deg); }
+  90% { transform: translate(0, -2px) rotate(-6deg); }
+  92% { transform: translate(0, -1px) rotate(4deg); }
+  94% { transform: translate(0, 0) rotate(0); }
+}
+
+a:hover .mail-icon,
+a:focus-visible .mail-icon,
+.footer-contact li:hover .mail-icon {
+  animation: mail-send 0.8s ease-in-out both;
+  filter: drop-shadow(0 0 6px rgba(196, 181, 253, 0.8));
+}
+
+@keyframes mail-send {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  35% { transform: translate(9px, -7px) rotate(-14deg) scale(0.85); opacity: 0; }
+  36% { transform: translate(-9px, 7px) rotate(0) scale(0.85); opacity: 0; }
+  70% { transform: translate(1px, -1px) scale(1.12); opacity: 1; }
+  100% { transform: translate(0, 0) scale(1.08); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-icon,
+  .li-icon,
+  .mail-icon,
+  a:hover .gh-icon,
+  a:focus-visible .gh-icon,
+  a:hover .li-icon,
+  a:focus-visible .li-icon,
+  a:hover .mail-icon,
+  a:focus-visible .mail-icon,
+  .footer-contact li:hover .mail-icon {
+    animation: none;
+  }
+}
+
+/* ==========================================================
+   Primary buttons — one polished style for every CTA
+   Glass indigo: tinted translucent fill, indigo hairline border,
+   soft glow + lift + light sweep on hover.
+   `:root :is()` outranks the per-section rules.
+   ========================================================== */
+:root {
+  /* Glass indigo */
+  --btn-fill: rgba(99, 102, 241, 0.14);
+  --btn-fill-hover: rgba(99, 102, 241, 0.24);
+  --btn-border: rgba(129, 140, 248, 0.45);
+  --btn-border-hover: rgba(165, 180, 252, 0.7);
+  --btn-text: #e0e7ff;
+  --btn-glow: 99, 102, 241;
+}
+
+:root :is(
+  .hero-btn--primary,
+  .about-btn--primary,
+  .footer-btn--primary,
+  .faq-help__btn--primary,
+  .services-cta__btn,
+  .site-nav__cta,
+  .contact-submit,
+  .work-btn--primary
+) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--btn-text);
+  letter-spacing: 0.01em;
+  background: var(--btn-fill);
+  border: 1px solid var(--btn-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 0 0 0 rgba(var(--btn-glow), 0);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    background 0.25s ease !important;
+}
+
+/* light sweep */
+:root :is(
+  .hero-btn--primary,
+  .about-btn--primary,
+  .footer-btn--primary,
+  .faq-help__btn--primary,
+  .services-cta__btn,
+  .site-nav__cta,
+  .contact-submit,
+  .work-btn--primary
+)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(165, 180, 252, 0.18) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+
+:root :is(
+  .hero-btn--primary,
+  .about-btn--primary,
+  .footer-btn--primary,
+  .faq-help__btn--primary,
+  .services-cta__btn,
+  .site-nav__cta,
+  .contact-submit,
+  .work-btn--primary
+):is(:hover, :focus-visible) {
+  color: #fff;
+  transform: translateY(-2px);
+  background: var(--btn-fill-hover);
+  border-color: var(--btn-border-hover);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 24px -4px rgba(var(--btn-glow), 0.45);
+}
+
+:root :is(
+  .hero-btn--primary,
+  .about-btn--primary,
+  .footer-btn--primary,
+  .faq-help__btn--primary,
+  .services-cta__btn,
+  .site-nav__cta,
+  .contact-submit,
+  .work-btn--primary
+):is(:hover, :focus-visible)::after {
+  transform: translateX(120%);
+}
+
+:root :is(
+  .hero-btn--primary,
+  .about-btn--primary,
+  .footer-btn--primary,
+  .faq-help__btn--primary,
+  .services-cta__btn,
+  .site-nav__cta,
+  .contact-submit,
+  .work-btn--primary
+):active {
+  transform: translateY(0) scale(0.98);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.25),
+    0 0 14px -4px rgba(var(--btn-glow), 0.35);
+}
+
+:root :is(
+  .hero-btn--primary,
+  .about-btn--primary,
+  .footer-btn--primary,
+  .faq-help__btn--primary,
+  .services-cta__btn,
+  .site-nav__cta,
+  .contact-submit,
+  .work-btn--primary
+):focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 3px;
+}
+
+/* the arrow/icon glides on hover */
+:root :is(
+  .hero-btn--primary,
+  .about-btn--primary,
+  .footer-btn--primary,
+  .faq-help__btn--primary,
+  .services-cta__btn,
+  .site-nav__cta,
+  .contact-submit,
+  .work-btn--primary
+) svg {
+  filter: none;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root :is(
+    .hero-btn--primary,
+    .about-btn--primary,
+    .footer-btn--primary,
+    .faq-help__btn--primary,
+    .services-cta__btn,
+    .site-nav__cta,
+    .contact-submit,
+    .work-btn--primary
+  ):is(:hover, :focus-visible) {
+    transform: none;
+  }
+}
+
+/* ---------- Touch devices (phones/tablets): lighter rendering ----------
+   Glass blur (backdrop-filter) re-blurs everything behind it on every scroll
+   frame, and big blurred glows that keep animating are repainted non-stop.
+   Phones can't keep up with that, so on touch screens the glass panels get a
+   more solid background instead and the decorative glows stand still. */
+@media (hover: none) and (pointer: coarse) {
+  body {
+    background-attachment: scroll;
+  }
+
+  *,
+  *::before,
+  *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .site-nav .site-nav__bar {
+    background: rgba(14, 14, 26, 0.92);
+  }
+
+  body .hero-info__item {
+    background: rgba(12, 12, 24, 0.9);
+  }
+
+  body .term-launcher,
+  body .back-to-top {
+    background: rgba(20, 20, 35, 0.92);
+  }
+
+  .hero-glow,
+  .about-panel-orb {
+    animation: none !important;
+  }
+}
+
+/* ---------- Mobile: justified paragraphs ----------
+   Every description / paragraph is justified on phones (desktop keeps the
+   original alignment). Hyphenation keeps narrow lines from getting big gaps.
+   Short one-line labels are left as they were. */
+@media (max-width: 767.98px) {
+  .content-layer p {
+    text-align: justify;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+
+  .content-layer p.hello,
+  .content-layer .stats-card p,
+  .content-layer p.milestone-card__org,
+  .content-layer .footer-bottom p {
+    text-align: inherit;
+    -webkit-hyphens: manual;
+    hyphens: manual;
+  }
 }

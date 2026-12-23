@@ -13,14 +13,8 @@ import {
 import GradientText from "./GradientText/GradientText.jsx";
 import { Container, Row } from "react-bootstrap";
 import { Typewriter } from "react-simple-typewriter";
-import { MdShareLocation } from "react-icons/md";
-import { TbCircleDotted } from "react-icons/tb";
-import { MdOutlineCloudDownload } from "react-icons/md";
-import { MdOutlineVisibility } from "react-icons/md";
-import { MdOutlineChat } from "react-icons/md";
-import { FaGithub } from "react-icons/fa";
-import { FiLinkedin } from "react-icons/fi";
-import GlareHover from "./GlareHover/GlareHover";
+import { FiArrowRight, FiMessageCircle, FiDownload, FiGithub, FiLinkedin, FiMail, FiMapPin, FiCode } from "react-icons/fi";
+import { SiReact, SiNextdotjs, SiLaravel, SiPhp, SiJavascript, SiMysql, SiTailwindcss } from "react-icons/si";
 import heroImg from "../assets/hero.webp";
 
 const ease = [0.22, 1, 0.36, 1];
@@ -47,11 +41,43 @@ const nameWord = {
     visible: { y: "0%", transition: { duration: 0.9, ease } },
 };
 
-const stats = [
-    { color: "var(--bs-success)", text: "2+ Years Experience" },
-    { color: "var(--bs-blue)", text: "12+ Projects Completed" },
-    { color: "var(--bs-purple)", text: "Remote Friendly" },
+// The CV file lives in /public — replace public/Rakib-Hosain-Resume.pdf to update it.
+const RESUME_URL = "/Rakib-Hosain-Resume.pdf";
+
+const roles = [
+    " Full Stack Developer",
+    " Laravel & PHP Developer",
+    " React & Next.js Developer",
+    " REST API Specialist",
+    " Clean Code Enthusiast",
 ];
+
+const stats = [
+    { value: "2+", label: "Years Experience" },
+    { value: "12+", label: "Projects Completed" },
+    { value: "Remote · Onsite · Hybrid", label: "Flexible Work Mode", text: true },
+];
+
+const stack = [
+    { Icon: SiLaravel, name: "Laravel", color: "#FF2D20" },
+    { Icon: SiPhp, name: "PHP", color: "#777BB4" },
+    { Icon: SiReact, name: "React", color: "#61DAFB" },
+    { Icon: SiNextdotjs, name: "Next.js", color: "#FFFFFF" },
+    { Icon: SiJavascript, name: "JavaScript", color: "#F7DF1E" },
+    { Icon: SiTailwindcss, name: "Tailwind CSS", color: "#38BDF8" },
+    { Icon: SiMysql, name: "MySQL", color: "#4479A1" },
+];
+
+// Add a profile URL to show a network; entries without one are hidden.
+const socials = [
+    { Icon: FiGithub, href: "https://github.com/rakibhosain2302", label: "GitHub" },
+    { Icon: FiLinkedin, href: "", label: "LinkedIn" },
+    { Icon: FiMail, href: "mailto:rakibhosain.webdev@gmail.com", label: "Email" },
+].filter((s) => s.href);
+
+// Per-brand icon animations (see globals.css)
+const SOCIAL_ICON_CLASS = { GitHub: "gh-icon", LinkedIn: "li-icon", Email: "mail-icon" };
+
 
 export default function Hero() {
     const sectionRef = useRef(null);
@@ -94,7 +120,7 @@ export default function Hero() {
                     <Row className="align-items-center">
                         {/* Left Side - Text */}
                         <motion.div
-                            className="col-lg-7 col-12 col-md-order-1 hero-top"
+                            className="col-lg-6 col-12 col-md-order-1 hero-top"
                             variants={container}
                             initial="hidden"
                             animate="visible"
@@ -114,13 +140,13 @@ export default function Hero() {
                                 ))}
                             </h1>
 
-                            <motion.h3
-                                className="text-success d-flex align-items-center hero-type-line"
+                            <motion.h2
+                                className="d-flex align-items-center hero-type-line"
                                 variants={item}
                             >
                                 <span className="A">A</span>
                                 <GradientText
-                                    colors={['#5227FF', '#FF9FFC', '#B497DF', '#4079ff', '#4079ff']}
+                                    colors={['#a5b4fc', '#c4b5fd', '#e0e7ff', '#a5b4fc']}
                                     animationSpeed={10}
                                     direction="horizontal"
                                     pauseOnHover={true}
@@ -129,16 +155,7 @@ export default function Hero() {
                                     showCursor
                                     className="gradient-typewriter fw-bold">
                                     <Typewriter
-                                        words={[
-                                            " Full Stack Developer",
-                                            " PHP & Laravel Expert",
-                                            " JavaScript (ES6+)",
-                                            " React.Js with API Integration",
-                                            " Building Scalable Web Applications",
-                                            " Crafting Modern & Responsive UI",
-                                            " Clean Code & Performance Focused",
-                                            " Building Dynamic UI with React.Js",
-                                        ]}
+                                        words={roles}
                                         loop={true}
                                         cursor
                                         cursorStyle="_"
@@ -147,82 +164,77 @@ export default function Hero() {
                                         delaySpeed={1500}
                                     />
                                 </GradientText>
-                            </motion.h3>
+                            </motion.h2>
 
                             <motion.p className="mt-3 hr-subtitle p-text" variants={item}>
-                                Full Stack Developer specializing in React.js and Laravel, focused on building fast, secure, and scalable web solutions.
+                                I design and build fast, secure and scalable web applications with{" "}
+                                <strong>Laravel</strong>, <strong>React</strong> and <strong>Next.js</strong> &mdash;
+                                from clean, responsive interfaces to robust back ends and APIs.
                             </motion.p>
 
-                            {/* Experience Badges */}
-                            <motion.div
-                                className="d-flex gap-4 mt-3 align-items-center flex-wrap experience"
-                                variants={item}
-                            >
+                            {/* Call to action */}
+                            <motion.div className="hero-cta" variants={item}>
+                                <a data-scroll-to="#project" role="link" tabIndex={0} className="hero-btn hero-btn--primary">
+                                    View My Work <FiArrowRight aria-hidden="true" />
+                                </a>
+                                <a data-scroll-to="#contact" role="link" tabIndex={0} className="hero-btn hero-btn--ghost">
+                                    <FiMessageCircle aria-hidden="true" /> Let&apos;s Talk
+                                </a>
+                                {RESUME_URL && (
+                                    <a href={RESUME_URL} className="hero-btn hero-btn--ghost" download>
+                                        <FiDownload aria-hidden="true" /> Download Resume
+                                    </a>
+                                )}
+                            </motion.div>
+
+                            {/* Stats */}
+                            <motion.ul className="hero-stats" variants={item}>
                                 {stats.map((stat) => (
-                                    <div className="d-flex align-items-center gap-2 stat-pill" key={stat.text}>
-                                        <span className="rotate-icon icon-box">
-                                            <TbCircleDotted color={stat.color} size={20} />
+                                    <li key={stat.label}>
+                                        <span className={`hero-stats__value${stat.text ? " hero-stats__value--text" : ""}`}>
+                                            {stat.value}
                                         </span>
-                                        <p className="mb-0">{stat.text}</p>
-                                    </div>
+                                        <span className="hero-stats__label">{stat.label}</span>
+                                    </li>
                                 ))}
-                            </motion.div>
+                            </motion.ul>
 
-                            {/* Buttons */}
-                            <motion.div className="mt-4 d-flex gap-3 hero-actions" variants={item}>
-                                <button className="hro-btn hero-action-btn">
-                                    <GlareHover
-                                        width="220px"
-                                        height="100%"
-                                        background="linear-gradient(120deg, #4e54c8, #8f94fb)"
-                                        borderRadius="8px"
-                                        borderColor="rgba(99, 102, 241, 0.6)"
-                                        glareColor="#ffffff"
-                                        className="p-2 d-block expolor-btn text-white"
-                                    >
-                                        <MdOutlineCloudDownload size={20} className="me-2 btn-icon" />
-                                        Download Resume
-                                    </GlareHover>
-                                </button>
-                                <a href="#project" className="hro-btn hero-action-btn d-inline-block">
-                                    <GlareHover
-                                        width="220px"
-                                        height="100%"
-                                        background="rgba(99, 102, 241, 0.1)"
-                                        borderRadius="8px"
-                                        borderColor="rgba(99, 102, 241, 0.6)"
-                                        glareColor="#ffffff"
-                                        className="p-2 d-block expolor-btn text-white"
-                                    >
-                                        <MdOutlineVisibility size={20} className="me-2 btn-icon" />
-                                        Explore My Work
-                                    </GlareHover>
-                                </a>
-                                <a href="#contact" className="hro-btn hero-action-btn d-inline-block">
-                                    <GlareHover
-                                        width="220px"
-                                        height="100%"
-                                        background="rgba(99, 102, 241, 0.1)"
-                                        borderRadius="8px"
-                                        borderColor="rgba(99, 102, 241, 0.6)"
-                                        glareColor="#ffffff"
-                                        className="p-2 d-block expolor-btn text-white"
-                                    >
-                                        <MdOutlineChat size={20} className="me-2 btn-icon" />
-                                        Let&apos;s Talk
-                                    </GlareHover>
-                                </a>
-                            </motion.div>
+                            {/* Stack + socials */}
+                            <motion.div className="hero-meta" variants={item}>
+                                <div className="hero-stack">
+                                    <span className="hero-meta__label">Tech I use</span>
+                                    <ul>
+                                        {stack.map(({ Icon, name, color }) => (
+                                            <li key={name} title={name}>
+                                                <Icon color={color} aria-hidden="true" />
+                                                <span className="visually-hidden">{name}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
 
-                            {/* Social Links */}
-                            <motion.div className="social-container mt-4 hero-socials" variants={item}>
-                                <a href="https://github.com/rakibhosain2302" target="_blank" rel="noreferrer"><FaGithub className="github" /> <strong className="md-mt-2">github</strong></a>
-                                <a href="#"><FiLinkedin className="linkedin" /> <strong className="md-mt-2">linkedIn</strong></a>
+                                <div className="hero-social">
+                                    <span className="hero-meta__label">Follow</span>
+                                    <ul>
+                                        {socials.map(({ Icon, href, label }) => (
+                                            <li key={label}>
+                                                <a
+                                                    href={href}
+                                                    aria-label={label}
+                                                    title={label}
+                                                    {...(href.startsWith("http") && { target: "_blank", rel: "noreferrer" })}
+                                                >
+                                                    <Icon className={SOCIAL_ICON_CLASS[label]} aria-hidden="true" />
+                                                </a>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
                             </motion.div>
                         </motion.div>
 
                         {/* Right Side - Image */}
-                        <div className="col-lg-5 col-12 text-center right-col col-md-order-2">
+                        <div className="col-lg-6 col-12 text-center right-col col-md-order-2">
                             <motion.div
                                 className="hero-visual-wrap"
                                 style={{ y: imageY }}
@@ -250,27 +262,28 @@ export default function Hero() {
                                         aria-hidden="true"
                                         style={{ "--shine-x": glareX, "--shine-y": glareY }}
                                     />
+                                </motion.div>
 
-                                    <motion.span
-                                        className="badge-work"
-                                        initial={{ opacity: 0, y: -12, scale: 0.8 }}
-                                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                                        transition={{ duration: 0.6, ease, delay: 1.1 }}
-                                    >
+                                {/* Info chips below the photo (keeps the image clear) */}
+                                <motion.ul
+                                    className="hero-info"
+                                    initial={{ opacity: 0, y: 16 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.6, ease, delay: 1.1 }}
+                                >
+                                    <li className="hero-info__item hero-info__item--status">
                                         <span className="live-dot" aria-hidden="true" />
                                         Available for Work
-                                    </motion.span>
-
-                                    <motion.p
-                                        className="mt-2 location"
-                                        initial={{ opacity: 0, x: -16 }}
-                                        animate={{ opacity: 1, x: 0 }}
-                                        transition={{ duration: 0.6, ease, delay: 1.25 }}
-                                    >
-                                        <span className="l-icon"><MdShareLocation className="location-icon" /></span>
-                                        <strong className="md-mt-1">Dhaka, Bangladesh</strong>
-                                    </motion.p>
-                                </motion.div>
+                                    </li>
+                                    <li className="hero-info__item">
+                                        <FiMapPin className="hero-info__icon" aria-hidden="true" />
+                                        Dhaka, Bangladesh
+                                    </li>
+                                    <li className="hero-info__item">
+                                        <FiCode className="hero-info__icon hero-info__icon--code" aria-hidden="true" />
+                                        Laravel · React.js · Next.js
+                                    </li>
+                                </motion.ul>
                             </motion.div>
                         </div>
                     </Row>
@@ -278,7 +291,7 @@ export default function Hero() {
 
                 {/* Scroll cue */}
                 <motion.a
-                    href="#about"
+                    data-scroll-to="#about" role="link" tabIndex={0}
                     className="scroll-cue d-none d-lg-flex"
                     aria-label="Scroll to About section"
                     initial={{ opacity: 0, y: -10 }}

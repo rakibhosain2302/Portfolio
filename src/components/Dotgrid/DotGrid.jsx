@@ -16,6 +16,14 @@ const throttle = (func, limit) => {
     };
 };
 
+/* Mouse-driven animation only makes sense with a real mouse. On touch screens
+   (phones/tablets) the grid is drawn once and left static, so there is no
+   60fps canvas loop running behind the page while scrolling. */
+const isInteractiveDevice = () =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 function hexToRgb(hex) {
     const m = hex.match(/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i);
     if (!m) return { r: 0, g: 0, b: 0 };
@@ -45,9 +53,12 @@ const DotGrid = ({
     const canvasRef = useRef(null);
     const dotsRef = useRef([]);
     const dprRef = useRef(1);
+    const drawRef = useRef(null);
+    const loopingRef = useRef(false);
     const pointerRef = useRef({
-        x: 0,
-        y: 0,
+        // off-screen until the mouse moves, so no dot starts highlighted
+        x: -9999,
+        y: -9999,
         vx: 0,
         vy: 0,
         speed: 0,
@@ -103,6 +114,8 @@ const DotGrid = ({
             }
         }
         dotsRef.current = dots;
+        // static (touch) mode: repaint once after a resize
+        if (!loopingRef.current) drawRef.current?.();
     }, [dotSize, gap]);
 
     useEffect(() => {
@@ -110,8 +123,10 @@ const DotGrid = ({
 
         let rafId;
         const proxSq = proximity * proximity;
+        const interactive = isInteractiveDevice();
+        loopingRef.current = interactive;
 
-        const draw = () => {
+        const drawFrame = () => {
             const canvas = canvasRef.current;
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
@@ -143,12 +158,25 @@ const DotGrid = ({
                 ctx.fillStyle = style;
                 ctx.fill(circlePath);
             }
-
-            rafId = requestAnimationFrame(draw);
         };
+        drawRef.current = drawFrame;
 
-        draw();
-        return () => cancelAnimationFrame(rafId);
+        if (!interactive) {
+            drawFrame();
+            return () => {
+                drawRef.current = null;
+            };
+        }
+
+        const loop = () => {
+            drawFrame();
+            rafId = requestAnimationFrame(loop);
+        };
+        loop();
+        return () => {
+            cancelAnimationFrame(rafId);
+            drawRef.current = null;
+        };
     }, [proximity, baseColor, activeRgb, baseRgb, circlePath]);
 
     useEffect(() => {
@@ -167,6 +195,8 @@ const DotGrid = ({
     }, [buildGrid]);
 
     useEffect(() => {
+        if (!isInteractiveDevice()) return;
+
         const onMove = e => {
             const now = performance.now();
             const pr = pointerRef.current;

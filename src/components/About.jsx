@@ -3,11 +3,10 @@
 import { motion } from "framer-motion";
 import CountUp from "./CounterUp/ConterUp.jsx";
 import { FaInfoCircle, FaLaptopCode, FaRegCalendarCheck, FaLayerGroup } from "react-icons/fa";
-import { SiLaravel, SiReact, SiMysql, SiJavascript } from "react-icons/si";
+import { SiLaravel, SiReact, SiMysql, SiJavascript, SiNextdotjs } from "react-icons/si";
 import GradientText from "./GradientText/GradientText.jsx";
 import AuroraText from "./GradientText/AuroraText.jsx";
-import GlareHover from "./GlareHover/GlareHover";
-import { GoProjectSymlink } from "react-icons/go";
+import { FiArrowRight, FiMessageCircle, FiMapPin, FiBriefcase, FiBookOpen, FiCode } from "react-icons/fi";
 import { SiKnowledgebase } from "react-icons/si";
 
 const ease = [0.22, 1, 0.36, 1];
@@ -45,10 +44,18 @@ const stats = [
 ];
 
 const focus = [
-  { icon: SiReact, label: "React.js", color: "#61DAFB" },
   { icon: SiLaravel, label: "Laravel", color: "#FF2D20" },
+  { icon: SiReact, label: "React", color: "#61DAFB" },
+  { icon: SiNextdotjs, label: "Next.js", color: "#FFFFFF" },
   { icon: SiJavascript, label: "JavaScript", color: "#F7DF1E" },
   { icon: SiMysql, label: "MySQL", color: "#4479A1" },
+];
+
+const facts = [
+  { icon: FiBriefcase, label: "Current Role", value: "Software Developer, Notore IT" },
+  { icon: FiMapPin, label: "Based In", value: "Dhaka, Bangladesh" },
+  { icon: FiBookOpen, label: "Education", value: "BSc in CSE (Ongoing)" },
+  { icon: FiCode, label: "Focus", value: "Full Stack Software Developer" },
 ];
 
 const inView = { once: true, amount: 0.25 };
@@ -67,14 +74,14 @@ export const About = () => {
             viewport={inView}
           >
             <motion.h2 className="header-title mb-4" variants={item}>
-              <FaInfoCircle className="me-1 pop-up-icon" /> <span>About Me</span>
+              <FaInfoCircle className="me-1 pop-up-icon" aria-hidden="true" /> <span>About Me</span>
             </motion.h2>
 
             <motion.div
               className="d-flex justify-content-center justify-content-lg-start"
               variants={item}
             >
-              <h1 className="fw-bold display-5 about-title">
+              <h2 className="fw-bold display-5 about-title">
                 <GradientText
                   animationSpeed={10}
                   direction="horizontal"
@@ -85,7 +92,7 @@ export const About = () => {
                 >
                   Creating Interactive Web Experiences
                 </GradientText>
-              </h1>
+              </h2>
             </motion.div>
 
             <motion.div className="about-divider mx-auto mx-lg-0" variants={item} aria-hidden="true">
@@ -98,9 +105,31 @@ export const About = () => {
               />
             </motion.div>
 
-            <motion.p className="lead text-white about-intro mx-auto mx-lg-0" variants={item}>
-              Passionate full-stack developer crafting digital experiences with modern technologies and creative solutions.
-            </motion.p>
+            <motion.div className="about-bio" variants={item}>
+              <p>
+                I&apos;m <strong>Rakib Hosain</strong>, a Full Stack Developer based in Dhaka,
+                Bangladesh, currently working as a <strong>Software Developer at Notore IT Ltd.</strong>
+              </p>
+              <p>
+                With a Diploma in Computer Science and Technology and a BSc in CSE in progress, I
+                combine a solid technical foundation with hands-on experience in Laravel, React and
+                modern JavaScript &mdash; focused on clean code, performance and great user experience.
+              </p>
+            </motion.div>
+
+            <motion.dl className="about-facts" variants={item}>
+              {facts.map(({ icon: Icon, label, value }) => (
+                <div key={label} className="about-fact">
+                  <span className="about-fact__icon" aria-hidden="true">
+                    <Icon />
+                  </span>
+                  <div>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                </div>
+              ))}
+            </motion.dl>
 
             <motion.ul
               className="about-focus justify-content-center justify-content-lg-start"
@@ -115,21 +144,14 @@ export const About = () => {
             </motion.ul>
 
             <motion.div
-              className="d-flex justify-content-center justify-content-lg-start gap-3 mt-4 about-actions"
+              className="about-cta justify-content-center justify-content-lg-start"
               variants={item}
             >
-              <a href="#project" className="d-inline-block">
-                <GlareHover
-                  width="230px"
-                  height="100%"
-                  background="linear-gradient(120deg, #4e54c8, #8f94fb)"
-                  borderRadius="8px"
-                  borderColor="rgba(99, 102, 241, 0.6)"
-                  glareColor="#ffffff"
-                  className="p-2 d-block expolor-btn text-white"
-                >
-                  <GoProjectSymlink className="me-2 pop-up-icon" color="white" size={20} /> Explore My Projects
-                </GlareHover>
+              <a data-scroll-to="#project" role="link" tabIndex={0} className="about-btn about-btn--primary">
+                Explore My Projects <FiArrowRight aria-hidden="true" />
+              </a>
+              <a data-scroll-to="#contact" role="link" tabIndex={0} className="about-btn about-btn--ghost">
+                <FiMessageCircle aria-hidden="true" /> Get in Touch
               </a>
             </motion.div>
           </motion.section>
@@ -145,13 +167,13 @@ export const About = () => {
             <div className="about-panel">
               <span className="about-panel-orb" aria-hidden="true" />
               <motion.h6 className="header-title mb-3" variants={item}>
-                <SiKnowledgebase className="me-1 pop-up-icon" /> <span>Get to Know Me</span>
+                <SiKnowledgebase className="me-1 pop-up-icon" aria-hidden="true" /> <span>Get to Know Me</span>
               </motion.h6>
-              <motion.h1 className="fw-bold head-text about-panel-title" variants={item}>
+              <motion.h2 className="fw-bold head-text about-panel-title" variants={item}>
                 Crafting <AuroraText>My Journey</AuroraText>
-              </motion.h1>
+              </motion.h2>
               <motion.p className="text-white about-journey-text p-text mx-auto mx-lg-0" variants={item}>
-                Discover my journey and expertise through numbers that speak louder than words.
+                A quick snapshot of my experience, the work I&apos;ve shipped and the tools I use every day.
               </motion.p>
 
               <div className="about-bento mt-4">
