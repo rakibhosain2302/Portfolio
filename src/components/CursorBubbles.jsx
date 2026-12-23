@@ -5,7 +5,8 @@ import { useEffect, useRef } from "react";
 /**
  * Bubble trail: moving the mouse releases small bubbles that drift
  * upward, wobble a little and fade out. A click releases a burst. Drawn on one canvas, outside
- * React (no re-renders). Desktop pointer only; off for reduced motion.
+ * React (no re-renders). On phones/tablets a finger does the same: dragging
+ * leaves a (lighter) trail and a tap releases a small burst. Off for reduced motion.
  */
 const COLORS = ["165, 180, 252", "196, 181, 253", "129, 140, 248", "125, 211, 252"];
 const MAX_BUBBLES = 220;
@@ -18,7 +19,12 @@ export default function CursorBubbles() {
   useEffect(() => {
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!finePointer.matches || reduced.matches) return;
+    if (reduced.matches) return;
+    const touch = !finePointer.matches;
+    // lighter settings on touch screens so scrolling stays smooth
+    const maxBubbles = touch ? 90 : MAX_BUBBLES;
+    const burstCount = touch ? 12 : BURST_COUNT;
+    const spawnDistance = touch ? 18 : SPAWN_DISTANCE;
 
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
@@ -28,7 +34,7 @@ export default function CursorBubbles() {
     let dpr = 1;
 
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, touch ? 1.5 : 2);
       canvas.width = window.innerWidth * dpr;
       canvas.height = window.innerHeight * dpr;
       canvas.style.width = `${window.innerWidth}px`;
@@ -37,7 +43,7 @@ export default function CursorBubbles() {
     };
 
     const spawn = (x, y, burst = false) => {
-      if (bubbles.length >= MAX_BUBBLES) bubbles.shift();
+      if (bubbles.length >= maxBubbles) bubbles.shift();
       // a click throws bubbles out in a ring first, then they float up
       const angle = Math.random() * Math.PI * 2;
       const speed = burst ? 1.5 + Math.random() * 3 : 0;
@@ -101,10 +107,10 @@ export default function CursorBubbles() {
         return;
       }
       const dist = Math.hypot(x - last.x, y - last.y);
-      if (dist < SPAWN_DISTANCE) return;
+      if (dist < spawnDistance) return;
 
       // fill fast movements evenly, but cap the burst
-      const steps = Math.min(Math.floor(dist / SPAWN_DISTANCE), 4);
+      const steps = Math.min(Math.floor(dist / spawnDistance), touch ? 2 : 4);
       for (let s = 1; s <= steps; s++) {
         spawn(last.x + ((x - last.x) * s) / steps, last.y + ((y - last.y) * s) / steps);
       }
@@ -114,7 +120,7 @@ export default function CursorBubbles() {
 
     const onClick = (e) => {
       if (e.button !== 0) return;
-      for (let i = 0; i < BURST_COUNT; i++) spawn(e.clientX, e.clientY, true);
+      for (let i = 0; i < burstCount; i++) spawn(e.clientX, e.clientY, true);
       if (!rafId) rafId = requestAnimationFrame(draw);
     };
 
@@ -122,14 +128,38 @@ export default function CursorBubbles() {
       last = null;
     };
 
+    // Touch: pointermove stops as soon as the page starts scrolling, so use
+    // touch events (passive: they never block the scroll).
+    const onTouchStart = (e) => {
+      const t = e.touches[0];
+      if (!t) return;
+      last = null;
+      onClick({ button: 0, clientX: t.clientX, clientY: t.clientY });
+    };
+    const onTouchMove = (e) => {
+      const t = e.touches[0];
+      if (t) onMove({ clientX: t.clientX, clientY: t.clientY });
+    };
+
     resize();
     window.addEventListener("resize", resize);
-    window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("pointerdown", onClick, { passive: true });
-    document.documentElement.addEventListener("pointerleave", onLeave);
+    if (touch) {
+      window.addEventListener("touchstart", onTouchStart, { passive: true });
+      window.addEventListener("touchmove", onTouchMove, { passive: true });
+      window.addEventListener("touchend", onLeave, { passive: true });
+      window.addEventListener("touchcancel", onLeave, { passive: true });
+    } else {
+      window.addEventListener("pointermove", onMove, { passive: true });
+      window.addEventListener("pointerdown", onClick, { passive: true });
+      document.documentElement.addEventListener("pointerleave", onLeave);
+    }
 
     return () => {
       window.removeEventListener("resize", resize);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onLeave);
+      window.removeEventListener("touchcancel", onLeave);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onClick);
       document.documentElement.removeEventListener("pointerleave", onLeave);

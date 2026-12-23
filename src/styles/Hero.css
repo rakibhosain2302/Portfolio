@@ -460,14 +460,62 @@
     font-size: 1.45rem;
   }
 
+  /* All three stats stay in ONE row on every phone, and
+     "Remote · Onsite · Hybrid" stays on one line: the two number labels may
+     wrap onto two short lines, and the text value shrinks with the screen
+     width (vw) so it always fits beside them. */
+  .hero-stats li {
+    padding: 0 8px;
+  }
+
+  .hero-stats li:not(:has(.hero-stats__value--text)) {
+    flex: 0 1 auto;
+  }
+
+  .hero-stats li:has(.hero-stats__value--text) {
+    flex: 1 1 auto;
+    padding-right: 0;
+  }
+
   .hero-stats__value--text {
     min-height: 1.6rem;
-    font-size: 0.95rem;
-    white-space: normal;
+    font-size: clamp(8.5px, 2.65vw, 1.05rem);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
   }
 
   .hero-stats__label {
-    font-size: 0.75rem;
+    font-size: clamp(10px, 2.8vw, 0.75rem);
+  }
+
+  /* "Tech I use" + all 7 icons on ONE line on every phone: the icon boxes
+     shrink with the screen width instead of wrapping to a second row. */
+  .hero-stack {
+    flex-wrap: nowrap;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .hero-stack ul {
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .hero-stack li {
+    flex: 0 1 36px;
+    width: auto;
+    height: auto;
+    min-width: 0;
+    aspect-ratio: 1;
+    border-radius: 8px;
+    font-size: clamp(13px, 4.2vw, 18px);
+  }
+
+  .hero-meta__label {
+    font-size: clamp(9.5px, 2.6vw, 0.72rem);
+    letter-spacing: 0.06em;
   }
 }
 
@@ -525,6 +573,15 @@
   color: #7dd3fc;
 }
 
+.hero-info__flag {
+  flex: 0 0 auto;
+  width: 1.45em;
+  height: auto;
+  aspect-ratio: 5 / 3;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+
 /* narrower columns: drop the icons and tighten so it stays on one line */
 @media (min-width: 1200px) and (max-width: 1399.98px), (min-width: 576px) and (max-width: 767.98px) {
   .hero-info__item {
@@ -552,16 +609,41 @@
   }
 }
 
-/* phones are too narrow for one line: wrap neatly instead of overflowing */
+.hero-info__short {
+  display: none;
+}
+
+/* Phones: all three chips on ONE line at every width. Two labels use a
+   short form ("Dhaka, BD", "Laravel · React · Next.js"); text and icons
+   scale with the screen width so the row always fits. */
 @media (max-width: 575.98px) {
   .hero-info {
-    flex-wrap: wrap;
-    gap: 6px;
+    flex-wrap: nowrap;
+    gap: 4px;
   }
 
   .hero-info__item {
-    padding: 6px 10px;
-    font-size: 0.72rem;
+    gap: 4px;
+    padding: 6px clamp(6px, 1.8vw, 10px);
+    font-size: clamp(7.5px, 2.4vw, 0.72rem);
+  }
+
+  /* pin + code icons stay, sized with the text */
+  .hero-info__icon {
+    font-size: 1.15em;
+  }
+
+  .hero-info__full {
+    display: none;
+  }
+
+  .hero-info__short {
+    display: inline;
+  }
+
+  .hero-info__item--status .live-dot {
+    width: 6px;
+    height: 6px;
   }
 }
 

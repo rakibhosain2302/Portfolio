@@ -385,12 +385,23 @@
   }
 
   .faq-item__trigger {
-    gap: 12px;
-    padding: 16px;
+    gap: 10px;
+    padding: 15px 14px;
   }
 
+  /* Closed questions stay on ONE line on every phone: the text scales with
+     the screen and anything still too long ends in "…". Opening a question
+     shows it in full (wrapped) above its answer. */
   .faq-item__question {
-    font-size: 0.95rem;
+    min-width: 0;
+    font-size: clamp(10.5px, 2.9vw, 0.85rem);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .faq-item.is-open .faq-item__question {
+    white-space: normal;
   }
 
   .faq-item__icon {

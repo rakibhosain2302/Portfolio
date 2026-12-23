@@ -55,7 +55,7 @@ const roles = [
 const stats = [
     { value: "2+", label: "Years Experience" },
     { value: "12+", label: "Projects Completed" },
-    { value: "Remote · Onsite · Hybrid", label: "Flexible Work Mode", text: true },
+    { value: "Remote\u2009·\u2009Onsite\u2009·\u2009Hybrid", label: "Flexible Work Mode", text: true },
 ];
 
 const stack = [
@@ -277,11 +277,18 @@ export default function Hero() {
                                     </li>
                                     <li className="hero-info__item">
                                         <FiMapPin className="hero-info__icon" aria-hidden="true" />
-                                        Dhaka, Bangladesh
+                                        <span className="hero-info__full">Dhaka, Bangladesh</span>
+                                        <span className="hero-info__short" aria-hidden="true">Dhaka, BD</span>
+                                        {/* Bangladesh flag (inline SVG: emoji flags don't show on Windows) */}
+                                        <svg className="hero-info__flag" viewBox="0 0 10 6" aria-hidden="true">
+                                            <rect width="10" height="6" fill="#006a4e" />
+                                            <circle cx="4.5" cy="3" r="2" fill="#f42a41" />
+                                        </svg>
                                     </li>
                                     <li className="hero-info__item">
                                         <FiCode className="hero-info__icon hero-info__icon--code" aria-hidden="true" />
-                                        Laravel · React.js · Next.js
+                                        <span className="hero-info__full">Laravel · React.js · Next.js</span>
+                                        <span className="hero-info__short" aria-hidden="true">Laravel · React · Next.js</span>
                                     </li>
                                 </motion.ul>
                             </motion.div>

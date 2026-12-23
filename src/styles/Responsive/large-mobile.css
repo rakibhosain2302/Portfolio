@@ -42,8 +42,17 @@
     font-size: 1.9rem !important;
   }
 
+  /* Section headings scale smoothly with the phone width:
+     ~22px on 320px phones, ~25px on 390px, up to ~34px near 767px.
+     The highlighted (Aurora) words always match the rest of the heading. */
   .head-text {
-    font-size: 1.9rem;
+    font-size: clamp(1.4rem, 6.4vw, 2.1rem) !important;
+    line-height: 1.25;
+  }
+
+  .head-text .aurora-text,
+  .head-text .aurora-text.fs-1 {
+    font-size: inherit !important;
   }
 
   /* About Section End */
@@ -66,10 +75,6 @@
   /* project section end */
 
   /* service Section Start */
-  .section-title {
-    font-size: 1.8rem !important;
-  }
-
   .section-subtitle {
     font-size: 1.1rem;
     text-align: justify;
@@ -81,9 +86,5 @@
 
   .contact-section {
     padding-bottom: 5rem;
-  }
-
-  .contact-title {
-    font-size: 1.9rem !important;
   }
 }
